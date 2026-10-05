@@ -1,0 +1,11 @@
+dataset,estimator_name,model_type,artifact_file,artifact_size_bytes,input_features,input_dim,parameter_count_or_thresholds,training_sample_count,verification_status
+Pilot,Confidence,Monotonic Thresholding,fe137d6:results/comparison/confidence/confidence_thresholds.json,177,top1_confidence at depth 2,1,4 quantile thresholds,60,VERIFIED
+Pilot,Entropy,Inverted Monotonic Thresholding,fe137d6:results/comparison/entropy/entropy_thresholds.json,171,predictive entropy at depth 2,1,4 quantile thresholds,60,VERIFIED
+Pilot,Prediction Margin,Monotonic Thresholding,fe137d6:results/comparison/margin/margin_thresholds.json,184,top1 - top2 margin at depth 2,1,4 quantile thresholds,60,VERIFIED
+Pilot,Feature-Based,Logistic Regression (Scikit-Learn),fe137d6:results/comparison/feature_based/feature_estimator.pkl,4634,CLS token representation at depth 2,192,965 weights (192*5 + 5),60,VERIFIED
+Pilot,Learned MLP,PyTorch 2-layer MLP (192->128->64->5),fe137d6:results/comparison/learned/learned_estimator.pt,138009,CLS token representation at depth 2,192,"33,285 trainable parameters",60,VERIFIED
+10k,Confidence,Monotonic Thresholding,results/comparison/confidence/confidence_thresholds.json,177,top1_confidence at depth 2,1,4 quantile thresholds,5618,VERIFIED
+10k,Entropy,Inverted Monotonic Thresholding,results/comparison/entropy/entropy_thresholds.json,171,predictive entropy at depth 2,1,4 quantile thresholds,5618,VERIFIED
+10k,Prediction Margin,Monotonic Thresholding,results/comparison/margin/margin_thresholds.json,184,top1 - top2 margin at depth 2,1,4 quantile thresholds,5618,VERIFIED
+10k,Feature-Based,Logistic Regression (Scikit-Learn),results/comparison/feature_based/feature_estimator.pkl,4634,CLS token representation at depth 2,192,965 weights (192*5 + 5),5618,VERIFIED
+10k,Learned MLP,PyTorch 2-layer MLP (192->128->64->5),results/comparison/learned/learned_estimator.pt,138009,CLS token representation at depth 2,192,"33,285 trainable parameters",5618,VERIFIED

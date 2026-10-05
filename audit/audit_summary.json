@@ -1,0 +1,113 @@
+{
+    "audit_metadata": {
+        "audit_date": "2026-10-06",
+        "auditor": "Antigravity Forensic Verification Engine",
+        "workspace": "dynamic_vit_project"
+    },
+    "dataset_verification": {
+        "pilot_dataset": {
+            "claimed_size": "500 images",
+            "verified_size": "100 unique images (500 profile rows: 100 images * 5 depths)",
+            "valid_targets": 86,
+            "full_model_failures": 14,
+            "test_set_size_valid": 13,
+            "test_set_size_total": 15
+        },
+        "10k_dataset": {
+            "claimed_size": "10,000 images",
+            "verified_size": "10,000 unique images (50,000 profile rows: 10,000 images * 5 depths)",
+            "valid_targets": 8027,
+            "full_model_failures": 1973,
+            "test_set_size_valid": 1205,
+            "test_set_size_total": 1500
+        }
+    },
+    "target_definition_verification": {
+        "rule": "Earliest depth at which prediction is correct, matches depth 10, and remains stable through all higher depths",
+        "implementation_file": "src/targets/reference_depth.py",
+        "recomputation_match_pilot": "100% (86 valid targets, 14 nulls, 0 mismatches)",
+        "recomputation_match_10k": "100% (8027 valid targets, 1973 nulls, 0 mismatches)"
+    },
+    "audit_questions_answers": {
+        "question_1_was_margin_best_in_pilot": {
+            "verdict": "PARTIALLY_TRUE_BUT_STATISTICALLY_MEANINGLESS",
+            "details": "Prediction Margin had the highest exact accuracy on the pilot test set (46.15%, 6/13 correct) vs Learned MLP (38.46%, 5/13 correct). However, this difference represents literally ONE SINGLE IMAGE out of 13. McNemar's exact test yields p = 1.000, meaning the difference is purely noise. Furthermore, Learned MLP already achieved lower MAE (2.15 vs 2.31) and lower underestimation (30.77% vs 38.46%) in that very same pilot dataset."
+        },
+        "question_2_was_mlp_best_in_10k": {
+            "verdict": "VERIFIED_TRUE",
+            "details": "Learned MLP achieved 47.55% exact depth accuracy (573/1205), tied-lowest MAE (1.91), lowest overestimation rate (12.20%), lowest average FLOPs (243.53 MFLOPs), and highest FLOP savings (60.10%). Its outperformance over Prediction Margin (40.17%) is statistically overwhelming (McNemar chi2=38.53, p=5.40e-10). Its outperformance over Feature-Based (44.81%) is also statistically significant (McNemar chi2=7.82, p=0.0052)."
+        },
+        "question_3_why_ranking_changed": {
+            "verdict": "SAMPLE_EFFICIENCY_AND_REPRESENTATIONAL_CAPACITY",
+            "details": "In the pilot dataset, the training split contained only 60 valid samples. An MLP with 33,285 parameters and a logistic regression with 965 parameters cannot adequately generalize from 60 samples in a 192-dimensional space, whereas scalar 1D thresholding (Prediction Margin) requires only finding 4 percentile splits. In the 10k dataset, the training set expanded to 5,618 samples (~94x increase). With sufficient data, the MLP learned non-linear boundaries across the full 192-dimensional CLS token representation, unlocking its superior expressive power."
+        },
+        "question_4_is_comparison_scientifically_valid": {
+            "verdict": "SCIENTIFICALLY_INVALID_FOR_ESTIMATOR_CAPABILITY_COMPARISON",
+            "details": "While the reference model, input early features, and target definitions were strictly controlled and identical, the comparison between the 500-image and 10,000-image setups is scientifically invalid for concluding that 'Margin is superior on small data and MLP is superior on large data' because: (1) The pilot test set of N=13 had a 95% confidence interval width of over 47 percentage points; (2) The difference was 1 image; (3) Hyperparameters were not tuned for tiny-sample regime; (4) The comparison fundamentally measures training set size sensitivity rather than inherent estimator suitability."
+        },
+        "question_5_true_verified_ranking_10k": {
+            "verdict": "VERIFIED_RANKING",
+            "ranking": [
+                {
+                    "rank": 1,
+                    "estimator": "Learned MLP",
+                    "exact_accuracy_pct": 47.55,
+                    "mae": 1.91,
+                    "underestimation_pct": 40.25,
+                    "overestimation_pct": 12.2,
+                    "flops_saved_pct": 60.1,
+                    "significance_vs_runner_up": "p = 0.0052 vs Feature-Based, p = 5.40e-10 vs Margin"
+                },
+                {
+                    "rank": 2,
+                    "estimator": "Feature-Based",
+                    "exact_accuracy_pct": 44.81,
+                    "mae": 1.91,
+                    "underestimation_pct": 40.41,
+                    "overestimation_pct": 14.77,
+                    "flops_saved_pct": 59.2,
+                    "significance_vs_margin": "p = 0.0011 vs Margin"
+                },
+                {
+                    "rank": 3,
+                    "estimator": "Prediction Margin",
+                    "exact_accuracy_pct": 40.17,
+                    "mae": 2.05,
+                    "underestimation_pct": 40.17,
+                    "overestimation_pct": 19.67,
+                    "flops_saved_pct": 57.85,
+                    "significance_vs_confidence": "p = 0.38 (statistically tied)"
+                },
+                {
+                    "rank": 4,
+                    "estimator": "Confidence",
+                    "exact_accuracy_pct": 39.09,
+                    "mae": 2.08,
+                    "underestimation_pct": 40.91,
+                    "overestimation_pct": 20.0,
+                    "flops_saved_pct": 58.01,
+                    "significance_vs_entropy": "p = 0.67 (statistically tied)"
+                },
+                {
+                    "rank": 5,
+                    "estimator": "Entropy",
+                    "exact_accuracy_pct": 38.59,
+                    "mae": 2.12,
+                    "underestimation_pct": 41.33,
+                    "overestimation_pct": 20.08,
+                    "flops_saved_pct": 58.0,
+                    "significance": "Lowest exact accuracy, highest MAE, highest underestimation"
+                }
+            ]
+        }
+    },
+    "statistical_tests": {
+        "pilot_mlp_vs_margin_mcnemar_exact_p": 1.0,
+        "10k_mlp_vs_margin_mcnemar_chi2": 38.5274,
+        "10k_mlp_vs_margin_mcnemar_p": 5.399137213537393e-10,
+        "10k_mlp_vs_margin_paired_ttest_t": -2.9734,
+        "10k_mlp_vs_margin_paired_ttest_p": 0.0030039823377615783,
+        "10k_mlp_vs_feature_mcnemar_chi2": 7.8168,
+        "10k_mlp_vs_feature_mcnemar_p": 0.005176294160436133
+    }
+}

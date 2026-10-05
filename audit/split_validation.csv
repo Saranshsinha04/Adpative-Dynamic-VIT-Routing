@@ -1,0 +1,7 @@
+dataset,split_name,total_split_images,valid_target_images,null_target_images,random_seed,split_ratio,source_file,verification_status
+Pilot (100 images),train,70,60,10,42,70%,fe137d6:results/comparison/dataset_splits.csv,VERIFIED
+Pilot (100 images),val,15,13,2,42,15%,fe137d6:results/comparison/dataset_splits.csv,VERIFIED
+Pilot (100 images),test,15,13,2,42,15%,fe137d6:results/comparison/dataset_splits.csv,VERIFIED
+"10k (10,000 images)",train,7000,5618,1382,42,70%,results/comparison/dataset_splits.csv,VERIFIED
+"10k (10,000 images)",val,1500,1204,296,42,15%,results/comparison/dataset_splits.csv,VERIFIED
+"10k (10,000 images)",test,1500,1205,295,42,15%,results/comparison/dataset_splits.csv,VERIFIED

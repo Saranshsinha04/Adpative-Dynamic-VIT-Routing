@@ -1,0 +1,6 @@
+estimator,num_samples,exact_correct,exact_accuracy_pct,acc_95_ci_lower,acc_95_ci_upper,within_1_depth_pct,mae,mae_95_ci_lower,mae_95_ci_upper,underestimate_rate_pct,mean_underestimation,overestimate_rate_pct,mean_overestimation,avg_predicted_depth,avg_predicted_mflops,flops_saved_pct,stored_exact_acc,stored_mae,acc_match,mae_match
+Confidence,1205,471,39.09,36.37,41.87,72.45,2.08,1.97,2.21,40.91,3.79,20,2.67,4.19,255.59,58.13,39.09,2.08,TRUE,TRUE
+Entropy,1205,465,38.59,35.88,41.37,71.87,2.12,2,2.24,41.33,3.79,20.08,2.75,4.19,255.69,58.11,38.59,2.12,TRUE,TRUE
+Prediction Margin,1205,484,40.17,37.43,42.96,72.53,2.05,1.93,2.18,40.17,3.8,19.67,2.68,4.2,256.6,57.96,40.17,2.05,TRUE,TRUE
+Feature-Based,1205,540,44.81,42.03,47.63,73.78,1.91,1.79,2.03,40.41,3.77,14.77,2.62,4.07,248.29,59.32,44.81,1.91,TRUE,TRUE
+Learned MLP,1205,573,47.55,44.74,50.37,72.86,1.91,1.78,2.04,40.25,3.89,12.2,2.8,3.98,242.82,60.22,47.55,1.91,TRUE,TRUE

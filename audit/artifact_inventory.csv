@@ -1,0 +1,102 @@
+relative_path,file_type,size_bytes,size_human,modified_time,content_summary
+README.md,.md,9665,9.4 KB,2026-10-05T18:14:11.694880486,Markdown doc with 176 lines. Title: # Difficulty-Aware Dynamic Computation in Vision Transformers
+checkpoints\learned_estimator.pt,.pt,138009,134.8 KB,2026-10-05T18:48:56.996610165,"PyTorch dict keys: ['model_state_dict', 'allowed_depths', 'in_dim']"
+checkpoints\reference_vit.pt,.pt,17938019,17.11 MB,2026-10-05T15:29:51.414146662,"PyTorch dict keys: ['epoch', 'model_state_dict', 'val_acc']"
+configs\default_config.yaml,.yaml,598,0.6 KB,2026-10-05T10:49:46.358653307,File (598 bytes).
+data\profiles\computational_profiles.csv,.csv,7634522,7.28 MB,2026-10-05T18:22:14.822323322,"CSV table: 50000 rows, 16 cols. Cols: ['image_id', 'dataset_index', 'true_class', 'true_class_name', 'depth']..."
+data\profiles\computational_profiles.parquet,.parquet,1902407,1.81 MB,2026-10-05T18:22:14.710089684,"Parquet table: 50000 rows, 16 cols."
+data\raw\cifar-10-batches-py\batches.meta,.meta,158,0.2 KB,2009-03-31T04:45:55,File (158 bytes).
+data\raw\cifar-10-batches-py\data_batch_1,,31035704,29.60 MB,2009-03-31T04:32:50,File (31035704 bytes).
+data\raw\cifar-10-batches-py\data_batch_2,,31035320,29.60 MB,2009-03-31T04:32:43,File (31035320 bytes).
+data\raw\cifar-10-batches-py\data_batch_3,,31035999,29.60 MB,2009-03-31T04:32:40,File (31035999 bytes).
+data\raw\cifar-10-batches-py\data_batch_4,,31035696,29.60 MB,2009-03-31T04:32:53,File (31035696 bytes).
+data\raw\cifar-10-batches-py\data_batch_5,,31035623,29.60 MB,2009-03-31T04:32:47,File (31035623 bytes).
+data\raw\cifar-10-batches-py\readme.html,.html,88,0.1 KB,2009-06-04T20:47:42,File (88 bytes).
+data\raw\cifar-10-batches-py\test_batch,,31035526,29.60 MB,2009-03-31T04:32:37,File (31035526 bytes).
+data\raw\cifar-10-python.tar.gz,.gz,170498071,162.60 MB,2026-10-05T11:17:32.240080118,File (170498071 bytes).
+dynamic_vit_results\checkpoints\reference_vit.pt,.pt,17938019,17.11 MB,2026-10-05T18:22:14.634783983,"PyTorch dict keys: ['epoch', 'model_state_dict', 'val_acc']"
+dynamic_vit_results\data\profiles\computational_profiles.csv,.csv,7634522,7.28 MB,2026-10-05T18:22:14.822323322,"CSV table: 50000 rows, 16 cols. Cols: ['image_id', 'dataset_index', 'true_class', 'true_class_name', 'depth']..."
+dynamic_vit_results\data\profiles\computational_profiles.parquet,.parquet,1902407,1.81 MB,2026-10-05T18:22:14.710089684,"Parquet table: 50000 rows, 16 cols."
+dynamic_vit_results\results\plots\depth_progression_summary.png,.png,350633,342.4 KB,2026-10-05T18:22:14.969511986,PNG image artifact (350633 bytes).
+dynamic_vit_results\results\raw_logits\profile_logits.pt,.pt,5450327,5.20 MB,2026-10-05T18:22:14.937788010,"PyTorch dict keys: ['img_0000', 'img_0001', 'img_0002', 'img_0003', 'img_0004']"
+notebooks\Google_Colab_Dynamic_ViT_CIFAR10.ipynb,.ipynb,28202,27.5 KB,2026-10-05T13:58:12.786274672,File (28202 bytes).
+notebooks\build_colab_notebook.py,.py,34515,33.7 KB,2026-10-05T13:56:44.050736666,Python script: 604 lines.
+requirements.txt,.txt,120,0.1 KB,2026-10-05T10:49:38.783355713,File (120 bytes).
+results\comparison\confidence\confidence_thresholds.json,.json,177,0.2 KB,2026-10-05T18:48:28.226910591,"JSON dict with 2 keys: ['name', 'thresholds']"
+results\comparison\dataset_splits.csv,.csv,124835,121.9 KB,2026-10-05T18:48:27.419375181,"CSV table: 8027 rows, 2 cols. Cols: ['image_id', 'split']..."
+results\comparison\early_features_depth2.pt,.pt,7681675,7.33 MB,2026-10-05T18:46:09.730803728,"PyTorch tensor shape: torch.Size([10000, 192]), dtype: torch.float32"
+results\comparison\entropy\entropy_thresholds.json,.json,171,0.2 KB,2026-10-05T18:48:28.272640705,"JSON dict with 2 keys: ['name', 'thresholds']"
+results\comparison\estimator_comparison.md,.md,8148,8.0 KB,2026-10-05T18:49:24.399545908,Markdown doc with 116 lines. Title: # Comprehensive Comparison Report: Five Computational Depth Estimators
+results\comparison\estimator_comparison_results.csv,.csv,588,0.6 KB,2026-10-05T18:49:14.706563950,"CSV table: 5 rows, 12 cols. Cols: ['estimator', 'exact_depth_accuracy_pct', 'made', 'underestimate_rate_pct', 'mean_underestimation']..."
+results\comparison\estimator_experiment_metadata.json,.json,3210,3.1 KB,2026-10-05T18:49:24.353159666,"JSON dict with 15 keys: ['timestamp', 'reference_checkpoint', 'dataset_version', 'random_seed', 'early_depth_boundary']"
+results\comparison\estimator_predictions.csv,.csv,26992,26.4 KB,2026-10-05T18:49:14.712088346,"CSV table: 1205 rows, 7 cols. Cols: ['image_id', 'actual_depth', 'pred_confidence', 'pred_entropy', 'pred_prediction_margin']..."
+results\comparison\feature_based\feature_estimator.pkl,.pkl,4634,4.5 KB,2026-10-05T18:48:30.224494219,Pickle file (4634 bytes).
+results\comparison\learned\learned_estimator.pt,.pt,138009,134.8 KB,2026-10-05T18:48:56.992608547,"PyTorch dict keys: ['model_state_dict', 'allowed_depths', 'in_dim']"
+results\comparison\margin\margin_thresholds.json,.json,184,0.2 KB,2026-10-05T18:48:28.320233345,"JSON dict with 2 keys: ['name', 'thresholds']"
+results\comparison\plots\plot1_reference_depth_distribution.png,.png,137278,134.1 KB,2026-10-05T18:49:15.551607132,PNG image artifact (137278 bytes).
+results\comparison\plots\plot2_predicted_vs_actual_depth.png,.png,143166,139.8 KB,2026-10-05T18:49:16.309956551,PNG image artifact (143166 bytes).
+results\comparison\plots\plot3_confusion_matrices.png,.png,220476,215.3 KB,2026-10-05T18:49:18.211070061,PNG image artifact (220476 bytes).
+results\comparison\plots\plot4_absolute_depth_error_distribution.png,.png,131782,128.7 KB,2026-10-05T18:49:19.002195835,PNG image artifact (131782 bytes).
+results\comparison\plots\plot5_underestimation_vs_overestimation.png,.png,172345,168.3 KB,2026-10-05T18:49:19.653457880,PNG image artifact (172345 bytes).
+results\comparison\plots\plot6_average_flops_vs_estimator.png,.png,205378,200.6 KB,2026-10-05T18:49:20.376928806,PNG image artifact (205378 bytes).
+results\comparison\plots\plot7_flops_saved_vs_accuracy_retained.png,.png,224504,219.2 KB,2026-10-05T18:49:21.206927299,PNG image artifact (224504 bytes).
+results\comparison\plots\plot8_signals_vs_required_depth.png,.png,433570,423.4 KB,2026-10-05T18:49:24.247322559,PNG image artifact (433570 bytes).
+results\experiment_metadata.json,.json,2154,2.1 KB,2026-10-05T11:20:31.944031954,"JSON dict with 18 keys: ['seed', 'dataset', 'split', 'subset_size', 'images_per_class']"
+results\plots\accuracy_vs_depth.png,.png,81583,79.7 KB,2026-10-05T11:20:30.067395210,PNG image artifact (81583 bytes).
+results\plots\confidence_vs_depth.png,.png,73896,72.2 KB,2026-10-05T11:20:30.539982557,PNG image artifact (73896 bytes).
+results\plots\entropy_vs_depth.png,.png,84712,82.7 KB,2026-10-05T11:20:31.002789736,PNG image artifact (84712 bytes).
+results\plots\flops_vs_depth.png,.png,74821,73.1 KB,2026-10-05T11:20:31.909027815,PNG image artifact (74821 bytes).
+results\plots\margin_vs_depth.png,.png,92844,90.7 KB,2026-10-05T11:20:31.460683584,PNG image artifact (92844 bytes).
+results\raw_logits\profile_logits.pt,.pt,54999,53.7 KB,2026-10-05T11:20:27.589183569,"PyTorch dict keys: ['img_000', 'img_001', 'img_002', 'img_003', 'img_004']"
+results\reference_profiles_summary.csv,.csv,3930,3.8 KB,2026-10-05T11:20:27.936926365,"CSV table: 100 rows, 9 cols. Cols: ['image_id', 'dataset_index', 'true_class', 'true_class_name', 'final_prediction']..."
+results\summary_report.md,.md,1681,1.6 KB,2026-10-05T11:20:31.942029238,Markdown doc with 48 lines. Title: # Reference Computational Profiles — Prototype Summary Report
+results\targets\reference_targets.csv,.csv,1066573,1.02 MB,2026-10-05T18:27:32.927507162,"CSV table: 10000 rows, 16 cols. Cols: ['image_id', 'dataset_index', 'true_class', 'true_class_name', 'full_model_pred']..."
+results\validation_plots\plot1_accuracy_vs_depth.png,.png,64276,62.8 KB,2026-10-05T12:18:54.706023693,PNG image artifact (64276 bytes).
+results\validation_plots\plot2_mean_confidence_vs_depth.png,.png,59541,58.1 KB,2026-10-05T12:18:55.114485025,PNG image artifact (59541 bytes).
+results\validation_plots\plot3_mean_entropy_vs_depth.png,.png,64404,62.9 KB,2026-10-05T12:18:55.564145803,PNG image artifact (64404 bytes).
+results\validation_plots\plot4_mean_margin_vs_depth.png,.png,71898,70.2 KB,2026-10-05T12:18:55.983135700,PNG image artifact (71898 bytes).
+results\validation_plots\plot5_flops_vs_depth.png,.png,56660,55.3 KB,2026-10-05T12:18:56.373958111,PNG image artifact (56660 bytes).
+results\validation_plots\plot6_distribution_first_correct_depth.png,.png,43840,42.8 KB,2026-10-05T12:18:56.816366673,PNG image artifact (43840 bytes).
+results\validation_plots\plot7_confidence_vs_entropy.png,.png,175509,171.4 KB,2026-10-05T12:18:57.322383881,PNG image artifact (175509 bytes).
+results\validation_plots\plot8_confidence_vs_margin.png,.png,161141,157.4 KB,2026-10-05T12:18:57.757141113,PNG image artifact (161141 bytes).
+results\validation_plots\plot9_confidence_trajectories_10_images.png,.png,214159,209.1 KB,2026-10-05T12:18:58.248188972,PNG image artifact (214159 bytes).
+results\validation_report.md,.md,21926,21.4 KB,2026-10-05T12:45:45.570394993,Markdown doc with 382 lines. Title: # Scientific & Technical Validation Report
+results\validation_results.json,.json,16781,16.4 KB,2026-10-05T12:18:54.134173631,"JSON dict with 21 keys: ['dataset_integrity', 'class_balance', 'duplicates', 'depth_values', 'predictions']"
+scripts\compare_estimators.py,.py,45450,44.4 KB,2026-10-05T18:47:58.364419699,Python script: 980 lines.
+scripts\generate_profiles.py,.py,5849,5.7 KB,2026-10-05T10:52:39.106375694,Python script: 178 lines.
+scripts\generate_targets.py,.py,3018,2.9 KB,2026-10-05T17:24:46.230195522,Python script: 81 lines.
+scripts\train_reference.py,.py,2347,2.3 KB,2026-10-05T10:52:23.019230843,Python script: 91 lines.
+src\__init__.py,.py,126,0.1 KB,2026-10-05T10:49:50.678553104,Python script: 6 lines.
+src\__pycache__\__init__.cpython-313.pyc,.pyc,323,0.3 KB,2026-10-05T10:53:44.125471115,File (323 bytes).
+src\__pycache__\dataset.cpython-313.pyc,.pyc,6679,6.5 KB,2026-10-05T10:54:46.539960861,File (6679 bytes).
+src\__pycache__\metrics.cpython-313.pyc,.pyc,2647,2.6 KB,2026-10-05T10:54:52.151900530,File (2647 bytes).
+src\__pycache__\model.cpython-313.pyc,.pyc,17410,17.0 KB,2026-10-05T17:28:06.140496016,File (17410 bytes).
+src\__pycache__\profile_generator.cpython-313.pyc,.pyc,22238,21.7 KB,2026-10-05T10:54:49.999466658,File (22238 bytes).
+src\__pycache__\train.cpython-313.pyc,.pyc,9400,9.2 KB,2026-10-05T10:55:08.584333897,File (9400 bytes).
+src\__pycache__\utils.cpython-313.pyc,.pyc,6318,6.2 KB,2026-10-05T10:54:29.948606014,File (6318 bytes).
+src\dataset.py,.py,5365,5.2 KB,2026-10-05T10:50:54.499686241,Python script: 180 lines.
+src\estimators\__init__.py,.py,493,0.5 KB,2026-10-05T17:27:27.045575619,Python script: 19 lines.
+src\estimators\__pycache__\__init__.cpython-313.pyc,.pyc,655,0.6 KB,2026-10-05T17:45:11.172501802,File (655 bytes).
+src\estimators\__pycache__\base.cpython-313.pyc,.pyc,2384,2.3 KB,2026-10-05T17:45:11.176497698,File (2384 bytes).
+src\estimators\__pycache__\confidence.cpython-313.pyc,.pyc,6736,6.6 KB,2026-10-05T17:45:11.181501627,File (6736 bytes).
+src\estimators\__pycache__\entropy.cpython-313.pyc,.pyc,6623,6.5 KB,2026-10-05T17:45:12.090279102,File (6623 bytes).
+src\estimators\__pycache__\feature_based.cpython-313.pyc,.pyc,5508,5.4 KB,2026-10-05T17:48:42.081614256,File (5508 bytes).
+src\estimators\__pycache__\learned.cpython-313.pyc,.pyc,10253,10.0 KB,2026-10-05T17:45:14.161949396,File (10253 bytes).
+src\estimators\__pycache__\margin.cpython-313.pyc,.pyc,6711,6.6 KB,2026-10-05T17:45:12.095279932,File (6711 bytes).
+src\estimators\base.py,.py,1293,1.3 KB,2026-10-05T17:25:54.882767677,Python script: 46 lines.
+src\estimators\confidence.py,.py,4247,4.1 KB,2026-10-05T17:26:11.263557673,Python script: 112 lines.
+src\estimators\entropy.py,.py,3813,3.7 KB,2026-10-05T17:26:22.663425207,Python script: 107 lines.
+src\estimators\feature_based.py,.py,3284,3.2 KB,2026-10-05T17:45:32.595532894,Python script: 99 lines.
+src\estimators\learned.py,.py,5557,5.4 KB,2026-10-05T17:27:20.894385338,Python script: 157 lines.
+src\estimators\margin.py,.py,3844,3.8 KB,2026-10-05T17:26:33.742192745,Python script: 106 lines.
+src\metrics.py,.py,2402,2.3 KB,2026-10-05T10:51:10.481838942,Python script: 77 lines.
+src\model.py,.py,11577,11.3 KB,2026-10-05T17:27:34.622042656,Python script: 366 lines.
+src\profile_generator.py,.py,17559,17.1 KB,2026-10-05T10:54:16.400532007,Python script: 380 lines.
+src\targets\__init__.py,.py,179,0.2 KB,2026-10-05T17:24:36.598353148,Python script: 7 lines.
+src\targets\__pycache__\__init__.cpython-313.pyc,.pyc,380,0.4 KB,2026-10-05T17:25:06.305037737,File (380 bytes).
+src\targets\__pycache__\reference_depth.cpython-313.pyc,.pyc,5100,5.0 KB,2026-10-05T17:25:06.309629440,File (5100 bytes).
+src\targets\reference_depth.py,.py,4338,4.2 KB,2026-10-05T17:24:32.197238445,Python script: 105 lines.
+src\train.py,.py,7350,7.2 KB,2026-10-05T10:54:06.338871717,Python script: 232 lines.
+src\utils.py,.py,5687,5.6 KB,2026-10-05T10:50:09.786577225,Python script: 179 lines.
+tests\run_full_validation.py,.py,23773,23.2 KB,2026-10-05T12:18:40.655860424,Python script: 606 lines.
+tests\test_validation.py,.py,3551,3.5 KB,2026-10-05T10:52:53.513442755,Python script: 83 lines.
