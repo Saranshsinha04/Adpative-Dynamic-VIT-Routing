@@ -2,8 +2,8 @@
 
 **Project:** Difficulty-Aware Dynamic Computation in Vision Transformers  
 **Research Stage:** Stage 2.5 — Early-Stage Computational Depth Prediction  
-**Evaluation Protocol:** Strict Early Information Boundary ($	ext{depth} = 2$) on Stabilized Reference Targets  
-**Execution Timestamp:** 2026-10-05T23:35:56.493469  
+**Evaluation Protocol:** Strict Early Information Boundary ($\\text{depth} = 2$) on Stabilized Reference Targets  
+**Execution Timestamp:** 2026-10-06T00:19:24.268881  
 
 ---
 
@@ -11,7 +11,7 @@
 
 This report documents the rigorous experimental comparison of five difficulty/computation estimation methods designed to predict an image's required Vision Transformer block depth from cheap early processing:
 
-$$\text{Image} \xrightarrow{\quad} \text{ViT Blocks 1 & 2} \xrightarrow{\quad} \text{Estimator} \xrightarrow{\quad} \widehat{d} \in \{2, 4, 6, 8, 10\}$$
+$$\\text{Image} \\xrightarrow{\\quad} \\text{ViT Blocks 1 & 2} \\xrightarrow{\\quad} \\text{Estimator} \\xrightarrow{\\quad} \\widehat{d} \\in \\{2, 4, 6, 8, 10\\}$$
 
 Estimator inputs are strictly isolated to **depth 2** representations. No later-block features, predictions, or logits are accessible to the estimators at inference time. All estimators are evaluated against the stabilized **`reference_required_depth`** target, which defines the earliest depth at which the 10-block reference ViT reached and preserved its final correct prediction.
 
@@ -20,45 +20,45 @@ Estimator inputs are strictly isolated to **depth 2** representations. No later-
 ## 2. Dataset and Target Integrity (Section A & B)
 
 ### A. Dataset Overview
-- **Total Prototype Images:** 100 CIFAR-10 images (10 balanced images per class across 10 classes).
-- **Images with Valid Reference Target:** 86 images (86.0%).
-- **Full-Model Failures (`full_model_correct == 0`):** 14 images (14.0%).
-  > *Note on Methodological Integrity:* Images misclassified by the full 10-block reference model possess no valid target depth ($	ext{target} = \text{null}$) and are excluded from depth loss fitting to avoid arbitrary target assignment.
+- **Total Evaluated Images:** 10,000 CIFAR-10 images.
+- **Images with Valid Reference Target:** 8,027 images (80.3%).
+- **Full-Model Failures (`full_model_correct == 0`):** 1,973 images (19.7%).
+  > *Note on Methodological Integrity:* Images misclassified by the full 10-block reference model possess no valid target depth ($\\text{target} = \\text{null}$) and are excluded from depth loss fitting to avoid arbitrary target assignment.
 
 ### B. Reference Target Distribution (Valid Samples)
-- **2 blocks**: 11 images (12.8%)
-- **4 blocks**: 30 images (34.9%)
-- **6 blocks**: 19 images (22.1%)
-- **8 blocks**: 10 images (11.6%)
-- **10 blocks**: 16 images (18.6%)
+- **2 blocks**: 1424 images (17.7%)
+- **4 blocks**: 3388 images (42.2%)
+- **6 blocks**: 1265 images (15.8%)
+- **8 blocks**: 1001 images (12.5%)
+- **10 blocks**: 949 images (11.8%)
 
 - **Minimum Required Depth:** 2 blocks (early exits possible for simple/canonical patterns).
-- **Modal Required Depth:** 4 blocks (34.9% of samples stabilize rapidly).
-- **Maximum Required Depth:** 10 blocks (18.6% require the complete transformer capacity).
+- **Modal Required Depth:** 4 blocks (modal convergence depth).
+- **Maximum Required Depth:** 10 blocks (require complete transformer capacity).
 
 ### C. Deterministic Split (Seed = 42)
-- **Train Split (70%):** 60 samples (used strictly for threshold optimization and model parameter training).
-- **Validation Split (15%):** 13 samples (used strictly for MLP early stopping and checkpoint selection).
-- **Test Split (15%):** 13 samples (evaluated strictly once for final unbiased benchmarking).
+- **Train Split (70%):** 5,618 samples (used strictly for threshold optimization and model parameter training).
+- **Validation Split (15%):** 1,204 samples (used strictly for MLP early stopping and checkpoint selection).
+- **Test Split (15%):** 1,205 samples (evaluated strictly once for final unbiased benchmarking).
 
 ---
 
 ## 3. Estimator Comparison Benchmark (Section C)
 
-All metrics are computed on the held-out **Test Split** ($N=13$) under identical experimental conditions:
+All metrics are computed on the held-out **Test Split** ($N=1,205$) under identical experimental conditions:
 
 | Estimator | Exact Depth Acc. | MAE (MADE) | Underestimate Rate | Overestimate Rate | Avg Predicted FLOPs | FLOPs Saved | Accuracy Retained |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Confidence** | 7.69% | 2.46 | 38.46% | 53.85% | 347.9 MFLOPs | 42.99% | 84.62% |
-| **Entropy** | 7.69% | 2.77 | 38.46% | 53.85% | 366.7 MFLOPs | 39.92% | 84.62% |
-| **Prediction Margin** | 46.15% | 2.31 | 38.46% | 15.38% | 263.6 MFLOPs | 56.81% | 92.31% |
-| **Feature-Based** | 30.77% | 2.62 | 30.77% | 38.46% | 357.3 MFLOPs | 41.46% | 84.62% |
-| **Learned MLP** | 38.46% | 2.15 | 30.77% | 30.77% | 329.2 MFLOPs | 46.06% | 84.62% |
+| **Confidence** | 39.09% | 2.08 | 40.91% | 20.0% | 256.3 MFLOPs | 58.01% | 65.73% |
+| **Entropy** | 38.59% | 2.12 | 41.33% | 20.08% | 256.4 MFLOPs | 58.0% | 65.31% |
+| **Prediction Margin** | 40.17% | 2.05 | 40.17% | 19.67% | 257.3 MFLOPs | 57.85% | 66.47% |
+| **Feature-Based** | 44.81% | 1.91 | 40.41% | 14.77% | 249.0 MFLOPs | 59.2% | 65.73% |
+| **Learned MLP** | 47.55% | 1.91 | 40.25% | 12.2% | 243.5 MFLOPs | 60.1% | 66.47% |
 
 ### Baselines Reference
-- **Always Depth 2 (Cheapest):** Exact Acc = 7.7%, Underestimate = 92.3%, FLOPs = 123.0 MFLOPs (79.8% saved), Acc Retained = 23.1%
-- **Always Depth 10 (Full Model):** Exact Acc = 15.4%, Overestimate = 84.6%, FLOPs = 610.3 MFLOPs (0.0% saved), Acc Retained = 100.0%
-- **Oracle Required Depth:** Exact Acc = 100.0%, Underestimate = 0.0%, FLOPs = 347.9 MFLOPs (43.0% saved), Acc Retained = 100.0%
+- **Always Depth 2 (Cheapest):** Exact Acc = 18.7%, Underestimate = 81.3%, FLOPs = 123.0 MFLOPs (79.8% saved), Acc Retained = 24.5%
+- **Always Depth 10 (Full Model):** Exact Acc = 12.3%, Overestimate = 87.7%, FLOPs = 610.3 MFLOPs (0.0% saved), Acc Retained = 100.0%
+- **Oracle Required Depth:** Exact Acc = 100.0%, Underestimate = 0.0%, FLOPs = 318.1 MFLOPs (47.9% saved), Acc Retained = 100.0%
 
 ---
 
@@ -78,13 +78,13 @@ The evaluation demonstrates the operational trade-offs between computational sav
 Representative test samples highlighting distinct estimator behaviors:
 
 ### Example 1: Full Convergence / Exact Agreement
-- Image `img_0010`: Model converged early at depth 4; high early confidence matched reference requirement.
+- Image `img_9020` (truck): Actual required depth = 4, Predictions: {'Confidence': np.int64(4), 'Entropy': np.int64(4), 'Prediction Margin': np.int64(4), 'Feature-Based': np.int64(4), 'Learned MLP': np.int64(4)}
 
 ### Example 2: Risky Underestimation Case
-- Image `img_0014` (automobile): Actual required depth = 10, Predictions: {'Confidence': np.int64(6), 'Entropy': np.int64(6), 'Prediction Margin': np.int64(6), 'Feature-Based': np.int64(4), 'Learned MLP': np.int64(4)} (Premature exit before feature stabilization)
+- Image `img_6587` (frog): Actual required depth = 10, Predictions: {'Confidence': np.int64(4), 'Entropy': np.int64(4), 'Prediction Margin': np.int64(4), 'Feature-Based': np.int64(6), 'Learned MLP': np.int64(4)} (Premature exit before feature stabilization)
 
 ### Example 3: Safe Overestimation Case
-- Image `img_0066` (frog): Actual required depth = 4, Predictions: {'Confidence': np.int64(2), 'Entropy': np.int64(2), 'Prediction Margin': np.int64(2), 'Feature-Based': np.int64(8), 'Learned MLP': np.int64(6)} (Allocated extra computation; classification preserved safely)
+- Image `img_2418` (bird): Actual required depth = 4, Predictions: {'Confidence': np.int64(4), 'Entropy': np.int64(4), 'Prediction Margin': np.int64(4), 'Feature-Based': np.int64(4), 'Learned MLP': np.int64(10)} (Allocated extra computation; classification preserved safely)
 
 ---
 
@@ -100,7 +100,7 @@ Rather than declaring an arbitrary "single winner" based purely on Exact Depth A
    - **Confidence and Entropy** heuristics provide strong, zero-parameter baselines that correlate with required depth (Plot 8), but lack the representational expressiveness to distinguish subtle inter-class ambiguities at early stages.
 
 **Recommendation for Next Research Stage:**
-The **Learned Difficulty Estimator (MLP)** operating on $\mathbf{h}_2 \in \mathbb{R}^192$ presents the strongest foundation for the upcoming dynamic controller, provided its objective includes an asymmetric loss penalty ($\mathcal{L}_{\text{asym}} = \alpha \cdot \max(0, d^* - \widehat{d}) + \beta \cdot \max(0, \widehat{d} - d^*)$ with $\alpha > \beta$) to explicitly minimize hazardous underestimation.
+The **Learned Difficulty Estimator (MLP)** operating on $\\mathbf{h}_2 \\in \\mathbb{R}^{192}$ presents the strongest foundation for the upcoming dynamic controller, provided its objective includes an asymmetric loss penalty ($\\mathcal{L}_{\\text{asym}} = \\alpha \\cdot \\max(0, d^* - \\widehat{d}) + \\beta \\cdot \\max(0, \\widehat{d} - d^*)$ with $\\alpha > \\beta$) to explicitly minimize hazardous underestimation.
 
 ---
 

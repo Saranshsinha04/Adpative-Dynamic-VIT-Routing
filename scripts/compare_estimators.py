@@ -29,9 +29,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from src.utils import load_config, set_seed, get_device, compute_analytical_flops, save_json
 from src.model import ReferenceViT
-from src.dataset import get_evaluation_dataloader
+from src.dataset import get_evaluation_dataloader, get_cifar10_dataset
 from src.estimators import (
-    BaseEstimator,
     ConfidenceEstimator,
     EntropyEstimator,
     MarginEstimator,
@@ -133,8 +132,8 @@ def extract_or_load_early_features(
     model.eval()
     all_feats = []
     with torch.no_grad():
-        for images, _, _ in dataloader:
-            images = images.to(device)
+        for batch in dataloader:
+            images = batch[0].to(device)
             feats = model.forward_features_to_depth(images, depth=early_depth)
             all_feats.append(feats.cpu())
 
@@ -514,6 +513,7 @@ def generate_markdown_report(
     results_list: list,
     all_predictions: dict,
     flops_per_depth: dict,
+    df_profiles: pd.DataFrame,
     report_path: str,
 ) -> None:
     """
@@ -562,11 +562,24 @@ def generate_markdown_report(
         )
     table_str = "\n".join(table_rows)
 
+    d2_acc = float(np.mean(test_targets == 2) * 100.0)
+    d2_under = float(np.mean(2 < test_targets) * 100.0)
+    d10_acc = float(np.mean(test_targets == 10) * 100.0)
+    d10_over = float(np.mean(10 > test_targets) * 100.0)
+    d2_flops_m = flops_per_depth[2] / 1e6
+    d10_flops_m = flops_per_depth[10] / 1e6
+    d2_saved = float(100.0 * (1.0 - flops_per_depth[2] / flops_per_depth[10]))
+    oracle_flops_m = float(np.mean([flops_per_depth[t] for t in test_targets])) / 1e6
+    oracle_saved = float(100.0 * (1.0 - (oracle_flops_m * 1e6) / flops_per_depth[10]))
+
+    d2_map = df_profiles[df_profiles["depth"] == 2].set_index("image_id")["correct"].to_dict()
+    d2_acc_retained = float(np.mean([d2_map.get(img_id, 0) for img_id in test_ids]) * 100.0)
+
     md_content = f"""# Comprehensive Comparison Report: Five Computational Depth Estimators
 
 **Project:** Difficulty-Aware Dynamic Computation in Vision Transformers  
 **Research Stage:** Stage 2.5 — Early-Stage Computational Depth Prediction  
-**Evaluation Protocol:** Strict Early Information Boundary ($\text{{depth}} = 2$) on Stabilized Reference Targets  
+**Evaluation Protocol:** Strict Early Information Boundary ($\\\\text{{depth}} = 2$) on Stabilized Reference Targets  
 **Execution Timestamp:** {metadata.get('timestamp', 'N/A')}  
 
 ---
@@ -575,7 +588,7 @@ def generate_markdown_report(
 
 This report documents the rigorous experimental comparison of five difficulty/computation estimation methods designed to predict an image's required Vision Transformer block depth from cheap early processing:
 
-$$\\text{{Image}} \\xrightarrow{{\\quad}} \\text{{ViT Blocks 1 & 2}} \\xrightarrow{{\\quad}} \\text{{Estimator}} \\xrightarrow{{\\quad}} \\widehat{{d}} \\in \\{{2, 4, 6, 8, 10\\}}$$
+$$\\\\text{{Image}} \\\\xrightarrow{{\\\\quad}} \\\\text{{ViT Blocks 1 & 2}} \\\\xrightarrow{{\\\\quad}} \\\\text{{Estimator}} \\\\xrightarrow{{\\\\quad}} \\\\widehat{{d}} \\\\in \\\\{{2, 4, 6, 8, 10\\\\}}$$
 
 Estimator inputs are strictly isolated to **depth 2** representations. No later-block features, predictions, or logits are accessible to the estimators at inference time. All estimators are evaluated against the stabilized **`reference_required_depth`** target, which defines the earliest depth at which the 10-block reference ViT reached and preserved its final correct prediction.
 
@@ -584,37 +597,37 @@ Estimator inputs are strictly isolated to **depth 2** representations. No later-
 ## 2. Dataset and Target Integrity (Section A & B)
 
 ### A. Dataset Overview
-- **Total Prototype Images:** {total_imgs} CIFAR-10 images (10 balanced images per class across 10 classes).
-- **Images with Valid Reference Target:** {valid_imgs} images ({valid_imgs / total_imgs * 100:.1f}%).
-- **Full-Model Failures (`full_model_correct == 0`):** {failed_imgs} images ({failed_imgs / total_imgs * 100:.1f}%).
-  > *Note on Methodological Integrity:* Images misclassified by the full 10-block reference model possess no valid target depth ($\text{{target}} = \\text{{null}}$) and are excluded from depth loss fitting to avoid arbitrary target assignment.
+- **Total Evaluated Images:** {total_imgs:,} CIFAR-10 images.
+- **Images with Valid Reference Target:** {valid_imgs:,} images ({valid_imgs / total_imgs * 100:.1f}%).
+- **Full-Model Failures (`full_model_correct == 0`):** {failed_imgs:,} images ({failed_imgs / total_imgs * 100:.1f}%).
+  > *Note on Methodological Integrity:* Images misclassified by the full 10-block reference model possess no valid target depth ($\\\\text{{target}} = \\\\text{{null}}$) and are excluded from depth loss fitting to avoid arbitrary target assignment.
 
 ### B. Reference Target Distribution (Valid Samples)
 {chr(10).join(dist_lines)}
 
 - **Minimum Required Depth:** 2 blocks (early exits possible for simple/canonical patterns).
-- **Modal Required Depth:** 4 blocks (34.9% of samples stabilize rapidly).
-- **Maximum Required Depth:** 10 blocks (18.6% require the complete transformer capacity).
+- **Modal Required Depth:** 4 blocks (modal convergence depth).
+- **Maximum Required Depth:** 10 blocks (require complete transformer capacity).
 
 ### C. Deterministic Split (Seed = {metadata.get('seed', 42)})
-- **Train Split (70%):** {len(train_df)} samples (used strictly for threshold optimization and model parameter training).
-- **Validation Split (15%):** {len(val_df)} samples (used strictly for MLP early stopping and checkpoint selection).
-- **Test Split (15%):** {len(test_df)} samples (evaluated strictly once for final unbiased benchmarking).
+- **Train Split (70%):** {len(train_df):,} samples (used strictly for threshold optimization and model parameter training).
+- **Validation Split (15%):** {len(val_df):,} samples (used strictly for MLP early stopping and checkpoint selection).
+- **Test Split (15%):** {len(test_df):,} samples (evaluated strictly once for final unbiased benchmarking).
 
 ---
 
 ## 3. Estimator Comparison Benchmark (Section C)
 
-All metrics are computed on the held-out **Test Split** ($N={len(test_df)}$) under identical experimental conditions:
+All metrics are computed on the held-out **Test Split** ($N={len(test_df):,}$) under identical experimental conditions:
 
 | Estimator | Exact Depth Acc. | MAE (MADE) | Underestimate Rate | Overestimate Rate | Avg Predicted FLOPs | FLOPs Saved | Accuracy Retained |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 {table_str}
 
 ### Baselines Reference
-- **Always Depth 2 (Cheapest):** Exact Acc = 7.7%, Underestimate = 92.3%, FLOPs = 123.0 MFLOPs (79.8% saved), Acc Retained = 23.1%
-- **Always Depth 10 (Full Model):** Exact Acc = 15.4%, Overestimate = 84.6%, FLOPs = 610.3 MFLOPs (0.0% saved), Acc Retained = 100.0%
-- **Oracle Required Depth:** Exact Acc = 100.0%, Underestimate = 0.0%, FLOPs = 347.9 MFLOPs (43.0% saved), Acc Retained = 100.0%
+- **Always Depth 2 (Cheapest):** Exact Acc = {d2_acc:.1f}%, Underestimate = {d2_under:.1f}%, FLOPs = {d2_flops_m:.1f} MFLOPs ({d2_saved:.1f}% saved), Acc Retained = {d2_acc_retained:.1f}%
+- **Always Depth 10 (Full Model):** Exact Acc = {d10_acc:.1f}%, Overestimate = {d10_over:.1f}%, FLOPs = {d10_flops_m:.1f} MFLOPs (0.0% saved), Acc Retained = 100.0%
+- **Oracle Required Depth:** Exact Acc = 100.0%, Underestimate = 0.0%, FLOPs = {oracle_flops_m:.1f} MFLOPs ({oracle_saved:.1f}% saved), Acc Retained = 100.0%
 
 ---
 
@@ -656,7 +669,7 @@ Rather than declaring an arbitrary "single winner" based purely on Exact Depth A
    - **Confidence and Entropy** heuristics provide strong, zero-parameter baselines that correlate with required depth (Plot 8), but lack the representational expressiveness to distinguish subtle inter-class ambiguities at early stages.
 
 **Recommendation for Next Research Stage:**
-The **Learned Difficulty Estimator (MLP)** operating on $\mathbf{{h}}_2 \\in \\mathbb{{R}}^{192}$ presents the strongest foundation for the upcoming dynamic controller, provided its objective includes an asymmetric loss penalty ($\mathcal{{L}}_{{\\text{{asym}}}} = \\alpha \\cdot \\max(0, d^* - \\widehat{{d}}) + \\beta \\cdot \\max(0, \\widehat{{d}} - d^*)$ with $\\alpha > \\beta$) to explicitly minimize hazardous underestimation.
+The **Learned Difficulty Estimator (MLP)** operating on $\\\\mathbf{{h}}_2 \\\\in \\\\mathbb{{R}}^{{192}}$ presents the strongest foundation for the upcoming dynamic controller, provided its objective includes an asymmetric loss penalty ($\\\\mathcal{{L}}_{{\\\\text{{asym}}}} = \\\\alpha \\\\cdot \\\\max(0, d^* - \\\\widehat{{d}}) + \\\\beta \\\\cdot \\\\max(0, \\\\widehat{{d}} - d^*)$ with $\\\\alpha > \\\\beta$) to explicitly minimize hazardous underestimation.
 
 ---
 
@@ -725,12 +738,23 @@ def main():
 
     # 3. Extract or Load Early Features (dim=192)
     cache_path = os.path.join(args.output_dir, f"early_features_depth{args.early_depth}.pt")
-    dataloader, selected_indices, selected_labels = get_evaluation_dataloader(
-        root=os.path.join(args.data_dir, "raw"),
-        train_split=True,
-        images_per_class=args.images_per_class,
-        batch_size=args.batch_size,
-        seed=args.seed,
+    from torch.utils.data import Subset, DataLoader
+    raw_root = os.path.join(args.data_dir, "raw")
+    ds_test = get_cifar10_dataset(root=raw_root, train=False, download=False, augment=False)
+    first_idx = int(df_targets["dataset_index"].iloc[0])
+    first_class = int(df_targets["true_class"].iloc[0])
+    if first_idx < len(ds_test) and ds_test[first_idx][1] == first_class:
+        base_dataset = ds_test
+    else:
+        base_dataset = get_cifar10_dataset(root=raw_root, train=True, download=False, augment=False)
+
+    eval_subset = Subset(base_dataset, df_targets["dataset_index"].tolist())
+    dataloader = DataLoader(
+        eval_subset,
+        batch_size=max(args.batch_size, 128),
+        shuffle=False,
+        num_workers=0,
+        pin_memory=torch.cuda.is_available(),
     )
     early_features = extract_or_load_early_features(
         model=model,
@@ -745,16 +769,16 @@ def main():
     df_valid = df_targets[df_targets["full_model_correct"] == 1].copy().reset_index(drop=True)
     valid_indices = df_valid.index.values
 
-    # Stratified split 70% train (60), 15% val (13), 15% test (13)
+    # Stratified split 70% train, 15% val, 15% test
     train_df, temp_df = train_test_split(
         df_valid,
-        test_size=26,
+        test_size=0.30,
         stratify=df_valid["true_class"],
         random_state=args.seed,
     )
     val_df, test_df = train_test_split(
         temp_df,
-        test_size=13,
+        test_size=0.50,
         stratify=temp_df["true_class"],
         random_state=args.seed,
     )
@@ -851,10 +875,10 @@ def main():
         est5 = LearnedMLPEstimator(
             allowed_depths=allowed_depths,
             in_dim=192,
-            epochs=150,
+            epochs=60,
             lr=1e-3,
             weight_decay=1e-2,
-            batch_size=16,
+            batch_size=64,
             device=device,
         )
         est5.fit(X_train_feat, y_train, val_data=(X_val_feat, y_val))
@@ -944,6 +968,7 @@ def main():
         results_list=results_list,
         all_predictions=all_predictions,
         flops_per_depth=flops_per_depth,
+        df_profiles=df_profiles,
         report_path=report_path,
     )
 
