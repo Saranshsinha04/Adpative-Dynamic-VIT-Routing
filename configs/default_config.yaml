@@ -1,0 +1,33 @@
+# Configuration for CIFAR-10 Reference ViT Prototype
+
+seed: 42
+
+model:
+  image_size: 32
+  in_channels: 3
+  patch_size: 4
+  embed_dim: 192
+  num_blocks: 10
+  num_heads: 3
+  mlp_dim: 768
+  dropout: 0.0
+  attention_dropout: 0.0
+  num_classes: 10
+
+training:
+  batch_size: 128
+  learning_rate: 3e-4
+  weight_decay: 0.05
+  epochs: 30
+  warmup_epochs: 3
+  checkpoint_dir: "checkpoints"
+  checkpoint_name: "reference_vit.pt"
+
+evaluation:
+  subset_size: 100
+  images_per_class: 10
+  split: "train"  # "train" or "test"
+  depths: [2, 4, 6, 8, 10]
+  batch_size: 32
+  data_dir: "data"
+  results_dir: "results"

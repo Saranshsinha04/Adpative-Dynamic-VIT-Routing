@@ -1,0 +1,555 @@
+{
+    "dataset_integrity": {
+        "actual_rows": 500,
+        "expected_rows": 500,
+        "rows_status": "PASS",
+        "unique_images": 100,
+        "expected_images": 100,
+        "images_status": "PASS",
+        "obs_per_image_min": 5,
+        "obs_per_image_max": 5,
+        "status": "PASS"
+    },
+    "class_balance": {
+        "table": [
+            {
+                "class_id": 0,
+                "class_name": "airplane",
+                "images": 10,
+                "expected": 10,
+                "status": "PASS"
+            },
+            {
+                "class_id": 1,
+                "class_name": "automobile",
+                "images": 10,
+                "expected": 10,
+                "status": "PASS"
+            },
+            {
+                "class_id": 2,
+                "class_name": "bird",
+                "images": 10,
+                "expected": 10,
+                "status": "PASS"
+            },
+            {
+                "class_id": 3,
+                "class_name": "cat",
+                "images": 10,
+                "expected": 10,
+                "status": "PASS"
+            },
+            {
+                "class_id": 4,
+                "class_name": "deer",
+                "images": 10,
+                "expected": 10,
+                "status": "PASS"
+            },
+            {
+                "class_id": 5,
+                "class_name": "dog",
+                "images": 10,
+                "expected": 10,
+                "status": "PASS"
+            },
+            {
+                "class_id": 6,
+                "class_name": "frog",
+                "images": 10,
+                "expected": 10,
+                "status": "PASS"
+            },
+            {
+                "class_id": 7,
+                "class_name": "horse",
+                "images": 10,
+                "expected": 10,
+                "status": "PASS"
+            },
+            {
+                "class_id": 8,
+                "class_name": "ship",
+                "images": 10,
+                "expected": 10,
+                "status": "PASS"
+            },
+            {
+                "class_id": 9,
+                "class_name": "truck",
+                "images": 10,
+                "expected": 10,
+                "status": "PASS"
+            }
+        ],
+        "status": "PASS"
+    },
+    "duplicates": {
+        "unique_image_ids": 100,
+        "unique_dataset_indices": 100,
+        "expected_dataset_indices": 100,
+        "duplicate_dataset_indices": [],
+        "status": "PASS"
+    },
+    "depth_values": {
+        "table": [
+            {
+                "depth": 2,
+                "observations": 100,
+                "unique_images": 100,
+                "expected": 100,
+                "status": "PASS"
+            },
+            {
+                "depth": 4,
+                "observations": 100,
+                "unique_images": 100,
+                "expected": 100,
+                "status": "PASS"
+            },
+            {
+                "depth": 6,
+                "observations": 100,
+                "unique_images": 100,
+                "expected": 100,
+                "status": "PASS"
+            },
+            {
+                "depth": 8,
+                "observations": 100,
+                "unique_images": 100,
+                "expected": 100,
+                "status": "PASS"
+            },
+            {
+                "depth": 10,
+                "observations": 100,
+                "unique_images": 100,
+                "expected": 100,
+                "status": "PASS"
+            }
+        ],
+        "unique_depths": [
+            2,
+            4,
+            6,
+            8,
+            10
+        ],
+        "status": "PASS"
+    },
+    "predictions": {
+        "range_valid": true,
+        "name_matches": true,
+        "status": "PASS"
+    },
+    "true_labels": {
+        "name_matches": true,
+        "constant_across_depths": true,
+        "status": "PASS"
+    },
+    "correctness": {
+        "mismatches": 0,
+        "percentage_mismatches": 0.0,
+        "status": "PASS"
+    },
+    "final_agreement": {
+        "mismatches": 0,
+        "percentage_mismatches": 0.0,
+        "status": "PASS"
+    },
+    "confidence": {
+        "range_valid": true,
+        "top1_ge_top2": true,
+        "max_recomputation_error": 8.326672684688674e-17,
+        "status": "PASS"
+    },
+    "prediction_margin": {
+        "range_valid": true,
+        "margin_le_top1": true,
+        "max_recomputation_error": 9.8879238130678e-17,
+        "status": "PASS"
+    },
+    "entropy": {
+        "min_entropy": 1.9466179609298704,
+        "max_entropy": 2.25494647026062,
+        "mean_entropy": 2.145198898792267,
+        "max_possible_entropy": 2.302585092994046,
+        "range_valid": true,
+        "max_recomputation_error": 4.440892098500626e-16,
+        "status": "PASS"
+    },
+    "correlations": {
+        "confidence_vs_entropy": -0.8296106399972704,
+        "confidence_vs_margin": 0.6634448725577147,
+        "entropy_vs_margin": -0.2626709235546787,
+        "expected_conf_ent_negative": true,
+        "expected_conf_mar_positive": true,
+        "expected_ent_mar_negative": true,
+        "status": "PASS"
+    },
+    "depth_accuracy": {
+        "table": [
+            {
+                "depth": 2,
+                "correct": 16,
+                "total": 100,
+                "accuracy": 16.0
+            },
+            {
+                "depth": 4,
+                "correct": 14,
+                "total": 100,
+                "accuracy": 14.000000000000002
+            },
+            {
+                "depth": 6,
+                "correct": 18,
+                "total": 100,
+                "accuracy": 18.0
+            },
+            {
+                "depth": 8,
+                "correct": 17,
+                "total": 100,
+                "accuracy": 17.0
+            },
+            {
+                "depth": 10,
+                "correct": 17,
+                "total": 100,
+                "accuracy": 17.0
+            }
+        ]
+    },
+    "prediction_stability": {
+        "never_changes": 41,
+        "changes_once": 43,
+        "oscillates": 16
+    },
+    "first_correct_depth_distribution": {
+        "2": 16,
+        "4": 3,
+        "6": 10,
+        "8": 4,
+        "10": 1,
+        "Never": 66
+    },
+    "non_monotonic_correctness": {
+        "count": 19,
+        "examples": [
+            {
+                "image_id": "img_002",
+                "true_class": "airplane",
+                "correct_sequence": [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "predictions": [
+                    "airplane",
+                    "airplane",
+                    "ship",
+                    "ship",
+                    "ship"
+                ]
+            },
+            {
+                "image_id": "img_006",
+                "true_class": "airplane",
+                "correct_sequence": [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "predictions": [
+                    "airplane",
+                    "airplane",
+                    "ship",
+                    "ship",
+                    "ship"
+                ]
+            },
+            {
+                "image_id": "img_009",
+                "true_class": "airplane",
+                "correct_sequence": [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0
+                ],
+                "predictions": [
+                    "bird",
+                    "airplane",
+                    "airplane",
+                    "bird",
+                    "bird"
+                ]
+            },
+            {
+                "image_id": "img_010",
+                "true_class": "automobile",
+                "correct_sequence": [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "predictions": [
+                    "automobile",
+                    "automobile",
+                    "ship",
+                    "ship",
+                    "ship"
+                ]
+            },
+            {
+                "image_id": "img_013",
+                "true_class": "automobile",
+                "correct_sequence": [
+                    1,
+                    1,
+                    1,
+                    0,
+                    0
+                ],
+                "predictions": [
+                    "automobile",
+                    "automobile",
+                    "automobile",
+                    "horse",
+                    "horse"
+                ]
+            }
+        ]
+    },
+    "flops": {
+        "flops_by_depth": {
+            "2": 123014802,
+            "4": 244845732,
+            "6": 366676662,
+            "8": 488507592,
+            "10": 610338522
+        },
+        "identical_per_depth": true,
+        "strictly_increasing": true,
+        "flops_per_block": 60915465.0,
+        "linear_scaling": true,
+        "status": "PASS"
+    },
+    "timing": {
+        "identical_across_depths": true,
+        "mean_reported_ms": 6.048501999757718,
+        "status": "INVALID / UNRELIABLE",
+        "reason": "Inference latency was measured over the entire forward pass (all 10 blocks) and copied identically into every depth row for each sample, rather than timed separately per depth."
+    },
+    "model_quality": {
+        "trained_epochs": 2,
+        "validation_accuracy": 0.2306,
+        "classification": "Severely undertrained",
+        "note": "Reference ViT was trained for 2 epochs on a 512-image subset (Val Acc 23.06%) due to CPU environment."
+    },
+    "data_leakage": {
+        "split_used": "train",
+        "overlap_with_training_subset": [
+            19
+        ],
+        "overlap_count": 1,
+        "explanation": "1 out of 100 images (index 19) was present in the 512 training examples used in Stage 1."
+    },
+    "depth_statistics": {
+        "2": {
+            "top1_confidence": {
+                "mean": 0.1737346386909485,
+                "median": 0.17048068344593043,
+                "std": 0.0233605187450218,
+                "min": 0.1313297748565673,
+                "max": 0.253405749797821
+            },
+            "entropy": {
+                "mean": 2.2245983052253724,
+                "median": 2.225120186805725,
+                "std": 0.017545698779614465,
+                "min": 2.1744940280914307,
+                "max": 2.25494647026062
+            },
+            "prediction_margin": {
+                "mean": 0.029390039145946453,
+                "median": 0.02116392552852625,
+                "std": 0.026101191084826277,
+                "min": 0.000145748257637,
+                "max": 0.1236390322446823
+            },
+            "correct": {
+                "mean": 0.16,
+                "median": 0.0,
+                "std": 0.3684529491774706,
+                "min": 0.0,
+                "max": 1.0
+            },
+            "agrees_with_final": {
+                "mean": 0.44,
+                "median": 0.0,
+                "std": 0.4988876515698589,
+                "min": 0.0,
+                "max": 1.0
+            }
+        },
+        "4": {
+            "top1_confidence": {
+                "mean": 0.1988655671477318,
+                "median": 0.1987650468945503,
+                "std": 0.03601377851270529,
+                "min": 0.1397197693586349,
+                "max": 0.2640192210674286
+            },
+            "entropy": {
+                "mean": 2.1705825972557067,
+                "median": 2.169587016105652,
+                "std": 0.04322532495365903,
+                "min": 2.0911648273468018,
+                "max": 2.2364113330841064
+            },
+            "prediction_margin": {
+                "mean": 0.04206105828285213,
+                "median": 0.03177175670862195,
+                "std": 0.03353733779666515,
+                "min": 0.0004567205905914,
+                "max": 0.1169083192944526
+            },
+            "correct": {
+                "mean": 0.14,
+                "median": 0.0,
+                "std": 0.348735088019777,
+                "min": 0.0,
+                "max": 1.0
+            },
+            "agrees_with_final": {
+                "mean": 0.54,
+                "median": 1.0,
+                "std": 0.5009082659620331,
+                "min": 0.0,
+                "max": 1.0
+            }
+        },
+        "6": {
+            "top1_confidence": {
+                "mean": 0.20647522449493408,
+                "median": 0.2103558555245399,
+                "std": 0.03512750505891562,
+                "min": 0.1366742253303527,
+                "max": 0.2737978994846344
+            },
+            "entropy": {
+                "mean": 2.1399105095863344,
+                "median": 2.1396427154541016,
+                "std": 0.060322259008290885,
+                "min": 2.0442183017730717,
+                "max": 2.235925912857056
+            },
+            "prediction_margin": {
+                "mean": 0.03642787270247932,
+                "median": 0.03124035149812695,
+                "std": 0.02658705840584599,
+                "min": 0.0013336539268493,
+                "max": 0.1377803683280944
+            },
+            "correct": {
+                "mean": 0.18,
+                "median": 0.0,
+                "std": 0.38612291966536916,
+                "min": 0.0,
+                "max": 1.0
+            },
+            "agrees_with_final": {
+                "mean": 0.81,
+                "median": 1.0,
+                "std": 0.3942772444036626,
+                "min": 0.0,
+                "max": 1.0
+            }
+        },
+        "8": {
+            "top1_confidence": {
+                "mean": 0.219857065230608,
+                "median": 0.2225409671664238,
+                "std": 0.04245585092476873,
+                "min": 0.1394279152154922,
+                "max": 0.3198127448558807
+            },
+            "entropy": {
+                "mean": 2.1071926832199095,
+                "median": 2.100984811782837,
+                "std": 0.07255820198301076,
+                "min": 1.9911603927612305,
+                "max": 2.2233943939208984
+            },
+            "prediction_margin": {
+                "mean": 0.04102894142270084,
+                "median": 0.0317928567528724,
+                "std": 0.0338930232158678,
+                "min": 9.199976921081544e-05,
+                "max": 0.1907465755939483
+            },
+            "correct": {
+                "mean": 0.17,
+                "median": 0.0,
+                "std": 0.3775251680686369,
+                "min": 0.0,
+                "max": 1.0
+            },
+            "agrees_with_final": {
+                "mean": 0.91,
+                "median": 1.0,
+                "std": 0.2876234912646614,
+                "min": 0.0,
+                "max": 1.0
+            }
+        },
+        "10": {
+            "top1_confidence": {
+                "mean": 0.2298957425355911,
+                "median": 0.22912237793207163,
+                "std": 0.04686223725255558,
+                "min": 0.1429226994514465,
+                "max": 0.3723486363887787
+            },
+            "entropy": {
+                "mean": 2.083710398674011,
+                "median": 2.091158628463745,
+                "std": 0.08472567667575642,
+                "min": 1.9466179609298704,
+                "max": 2.215777635574341
+            },
+            "prediction_margin": {
+                "mean": 0.04648687288165088,
+                "median": 0.0409394726157188,
+                "std": 0.04056078218727348,
+                "min": 0.0004175454378128,
+                "max": 0.2456912696361541
+            },
+            "correct": {
+                "mean": 0.17,
+                "median": 0.0,
+                "std": 0.3775251680686369,
+                "min": 0.0,
+                "max": 1.0
+            },
+            "agrees_with_final": {
+                "mean": 1.0,
+                "median": 1.0,
+                "std": 0.0,
+                "min": 1.0,
+                "max": 1.0
+            }
+        }
+    }
+}
