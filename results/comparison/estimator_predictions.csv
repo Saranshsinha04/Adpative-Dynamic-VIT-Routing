@@ -1,0 +1,14 @@
+image_id,actual_depth,pred_confidence,pred_entropy,pred_prediction_margin,pred_feature-based,pred_learned_mlp
+img_0014,10,6,6,6,4,4
+img_0066,4,2,2,2,8,6
+img_0058,4,6,6,4,6,6
+img_0043,6,10,10,10,6,6
+img_0034,2,2,2,2,6,6
+img_0083,4,6,6,4,4,4
+img_0005,10,6,6,4,4,4
+img_0036,8,6,6,2,10,8
+img_0049,4,6,10,6,2,2
+img_0022,10,6,6,4,8,8
+img_0073,4,6,6,4,10,8
+img_0095,4,6,6,4,4,4
+img_0082,4,6,6,4,4,4

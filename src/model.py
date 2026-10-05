@@ -282,7 +282,26 @@ class ReferenceViT(nn.Module):
             x = block(x)
         return self.classify_from_representation(x)
 
+    def forward_features_to_depth(self, x: torch.Tensor, depth: int) -> torch.Tensor:
+        """
+        Forward pass executing only up to the specified block depth,
+        returning the CLS token representation (without classification head).
+
+        Args:
+            x: Input image tensor (B, 3, 32, 32).
+            depth: Number of Transformer blocks to execute (1 to num_blocks).
+
+        Returns:
+            CLS feature representation tensor of shape (B, embed_dim).
+        """
+        assert 1 <= depth <= self.num_blocks, f"Depth {depth} must be between 1 and {self.num_blocks}"
+        x = self.prepare_tokens(x)
+        for i in range(depth):
+            x = self.blocks[i](x)
+        return x[:, 0]
+
     def forward_to_depth(self, x: torch.Tensor, depth: int) -> torch.Tensor:
+
         """
         Forward pass executing only up to the specified block depth.
 
