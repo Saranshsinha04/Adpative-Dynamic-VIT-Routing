@@ -1,0 +1,12 @@
+Method,Group,Top1 Acc (%),Delta vs D12,Balanced Acc (%),Macro-F1 (%),Melanoma Recall (%),Malignant Sens (%),Malignant FNR (%),Underest (%),Spec Hit (%),Avg Blocks,Real FLOPs Saved (%)
+Static Distilled D02,Static ViT,73.77,-14.21,49.02,48.16,45.74,61.99,38.01,23.53,—,2.0,81.42
+Static Distilled D04,Static ViT,82.04,-5.94,70.24,68.62,61.43,78.57,21.43,14.17,—,4.0,65.13
+Static Distilled D06,Static ViT,85.89,-2.09,78.98,76.95,66.37,79.85,20.15,8.11,—,6.0,48.85
+Static Distilled D08,Static ViT,87.33,-0.65,82.59,81.33,69.51,80.87,19.13,3.8,—,8.0,32.57
+Static Distilled D10,Static ViT,87.93,-0.05,83.5,82.66,73.54,82.91,17.09,1.7,—,10.0,16.28
+Static Distilled D12,Static ViT,87.98,0.0,83.82,82.03,77.13,84.18,15.82,0.0,—,12.0,0.0
+Blind Depth-2: Hybrid MLP (209D),Blind Depth-2,78.4,-9.58,62.76,63.61,53.81,70.41,29.59,18.14,—,2.63,76.25
+SKDR-ViT Zero-Drop (dVal<=0.0%),SKDR-ViT,86.28,-1.7,79.65,79.8,70.85,81.12,18.88,4.71,68.4,4.79,58.7
+SKDR-ViT Strict (dVal<=0.5%),SKDR-ViT,86.08,-1.9,79.57,79.87,70.85,81.38,18.62,5.1,69.9,4.67,59.65
+SKDR-ViT Balanced (dVal<=1.0%),SKDR-ViT,85.79,-2.19,78.55,79.29,70.4,80.87,19.13,5.44,71.7,4.55,60.65
+SKDR-ViT Fast (dVal<=2.0%),SKDR-ViT,85.79,-2.19,78.55,79.29,70.4,80.87,19.13,5.44,71.7,4.55,60.65

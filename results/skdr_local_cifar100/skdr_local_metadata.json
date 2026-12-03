@@ -1,0 +1,50 @@
+{
+    "timestamp": "2026-12-01T22:55:21.007968",
+    "seed": 42,
+    "split_sizes": {
+        "train": 14000,
+        "val": 3000,
+        "test": 3000
+    },
+    "router_mflops": 0.2605,
+    "head_mflops": 0.0388,
+    "full_d12_test_acc_pct": 88.23,
+    "tuned_configs": {
+        "SKDR (Zero-Loss: dVal<=0.0%)": {
+            "tau": 0.5,
+            "gamma": 0.95,
+            "val_stats": {
+                "val_acc": 87.57,
+                "val_drop": 0.0,
+                "val_saved": 9.71
+            }
+        },
+        "SKDR (Strict: dVal<=0.5%)": {
+            "tau": 0.575,
+            "gamma": 0.87,
+            "val_stats": {
+                "val_acc": 87.17,
+                "val_drop": 0.4,
+                "val_saved": 16.65
+            }
+        },
+        "SKDR (Balanced: dVal<=1.0%)": {
+            "tau": 0.625,
+            "gamma": 0.82,
+            "val_stats": {
+                "val_acc": 86.6,
+                "val_drop": 0.97,
+                "val_saved": 18.02
+            }
+        },
+        "SKDR (Fast: dVal<=2.0%)": {
+            "tau": 0.6,
+            "gamma": 0.76,
+            "val_stats": {
+                "val_acc": 85.67,
+                "val_drop": 1.9,
+                "val_saved": 20.72
+            }
+        }
+    }
+}

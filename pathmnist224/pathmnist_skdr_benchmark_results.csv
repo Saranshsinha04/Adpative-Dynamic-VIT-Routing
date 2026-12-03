@@ -1,0 +1,13 @@
+Method,Group,Top1 Acc (%),Delta vs D12,Tumor-8 Recall (%),Malignant Sens (%),Malignant FNR (%),Underest (%),Spec Hit (%),Avg Blocks,Real FLOPs Saved (%)
+Static Distilled D02,Static ViT,89.47,-5.35,95.86,87.61,12.39,11.02,—,2.0,81.42
+Static Distilled D04,Static ViT,93.4,-1.42,95.54,91.29,8.71,3.82,—,4.0,65.13
+Static Distilled D06,Static ViT,94.78,-0.04,94.16,91.9,8.1,1.26,—,6.0,48.85
+Static Distilled D08,Static ViT,94.81,-0.01,94.97,92.68,7.32,0.59,—,8.0,32.57
+Static Distilled D10,Static ViT,94.96,0.14,95.38,93.11,6.89,0.22,—,10.0,16.28
+Static Distilled D12,Static ViT,94.82,0.0,94.73,92.81,7.19,0.0,—,12.0,-0.0
+Blind Depth-2: Hybrid MLP (211D),Blind Depth-2,91.25,-3.57,96.51,88.51,11.49,9.03,—,2.13,80.33
+SKDR-ViT Clinical Zero-Drop (dVal<=0.0%),SKDR-ViT,95.65,0.84,94.81,92.87,7.13,0.26,50.9,6.86,41.82
+SKDR-ViT Clinical Ultra-Safe (dVal<=0.25%),SKDR-ViT,95.72,0.91,95.13,93.11,6.89,0.81,62.7,4.46,61.38
+SKDR-ViT Clinical Strict (dVal<=0.5%),SKDR-ViT,95.14,0.32,95.86,92.38,7.62,2.89,91.2,3.25,71.27
+SKDR-ViT Clinical Balanced (dVal<=1.0%),SKDR-ViT,94.76,-0.06,96.43,92.14,7.86,3.72,94.2,2.87,74.31
+SKDR-ViT Clinical Fast (dVal<=1.5%),SKDR-ViT,94.4,-0.42,97.08,92.14,7.86,4.35,92.8,2.74,75.37

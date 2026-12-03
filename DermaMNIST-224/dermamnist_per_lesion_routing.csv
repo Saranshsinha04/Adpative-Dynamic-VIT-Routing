@@ -1,0 +1,8 @@
+class_id,lesion_name,is_malignant,num_images,avg_executed_blocks,skdr_class_recall_pct,full_d12_class_recall_pct,flops_saved_pct
+5,melanocytic nevi,False,1341,3.54,92.39,92.92,68.87
+6,vascular lesions,False,29,5.45,93.1,96.55,53.34
+2,benign keratosis-like lesions,False,220,6.4,64.09,70.91,45.59
+4,melanoma,True,223,6.56,70.4,77.13,44.32
+3,dermatofibroma,False,23,6.96,65.22,82.61,41.06
+0,actinic keratoses and intraepithelial carcinoma,True,66,6.97,77.27,77.27,40.96
+1,basal cell carcinoma,True,103,7.05,87.38,89.32,40.31

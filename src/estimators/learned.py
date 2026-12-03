@@ -143,6 +143,15 @@ class LearnedMLPEstimator(BaseEstimator):
         pred_indices = logits.argmax(dim=-1).cpu().numpy()
         return np.array([self.idx_to_depth[i] for i in pred_indices], dtype=int)
 
+    @torch.no_grad()
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        """Return softmax probabilities aligned strictly to self.allowed_depths."""
+        assert self.is_fitted, "Estimator must be fitted before predict_proba"
+        self.model.eval()
+        X_t = torch.tensor(X, dtype=torch.float32).to(self.device)
+        logits = self.model(X_t)
+        return torch.softmax(logits, dim=-1).cpu().numpy()
+
     def save(self, filepath: str) -> None:
         os.makedirs(os.path.dirname(filepath), exist_ok=True)
         torch.save({

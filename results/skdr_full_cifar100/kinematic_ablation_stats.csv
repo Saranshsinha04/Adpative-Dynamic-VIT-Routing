@@ -1,0 +1,4 @@
+comparison,purpose,bce_paired_t,bce_p_value,bce_sig_0_01,exact_d_wins_a_vs_b,exact_d_mcnemar_chi2,exact_d_p_value,exact_d_sig_0_01
+"A2: CLS + Kinematics & Attn (412D, No Logits) vs A1: Static CLS Only (192D)",Pure Kinematics + Attention Gain Over Static CLS,-1.148,2.5092e-01,False,108 vs 105,0.02,8.9100e-01,False
+"A4: Full SKDR Features (522D) vs A3: Hybrid CLS + Logits + Unc (302D, No Kin)",Kinematics + Attention Gain On Top of Logits,3.9,9.8189e-05,True,100 vs 99,0.0,1.0000e+00,False
+A4: Full SKDR Features (522D) vs A1: Static CLS Only (192D),Full 522D SKDR Features Over Static CLS,-8.202,3.4768e-16,True,358 vs 192,49.5,1.9837e-12,True

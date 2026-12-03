@@ -1,0 +1,5 @@
+feature_set,input_dim,test_survival_bce,mean_depth_roc_auc,d2_roc_auc,d2_pearson_r,exact_depth_acc_pct,within_1_step_pct,made_blocks
+A1: Static CLS Only (192D),192,0.5188,0.5927,0.6446,0.2578,39.6,73.49,2.14
+"A2: CLS + Kinematics & Attn (412D, No Logits)",412,0.5174,0.6025,0.6476,0.2679,39.71,74.06,2.13
+"A3: Hybrid CLS + Logits + Unc (302D, No Kin)",302,0.4977,0.6412,0.7429,0.4421,45.97,77.42,1.87
+A4: Full SKDR Features (522D),522,0.5008,0.6372,0.7329,0.4276,46.01,76.53,1.9

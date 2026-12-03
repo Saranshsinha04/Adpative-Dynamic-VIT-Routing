@@ -48,7 +48,7 @@ class FeatureBasedEstimator(BaseEstimator):
         if HAS_SKLEARN:
             self.model = LogisticRegression(
                 C=self.C,
-                max_iter=500,
+                max_iter=1000,
                 solver="lbfgs",
                 random_state=42,
             )
@@ -85,6 +85,26 @@ class FeatureBasedEstimator(BaseEstimator):
                         best_d = d
                 preds.append(best_d)
             return np.array(preds, dtype=int)
+
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        """Return class probability matrix aligned strictly to self.allowed_depths."""
+        assert self.is_fitted, "Estimator must be fitted before predict_proba"
+        X = np.asarray(X)
+        n_classes = len(self.allowed_depths)
+        if HAS_SKLEARN and self.model is not None:
+            raw_probs = self.model.predict_proba(X)
+            aligned = np.zeros((len(X), n_classes), dtype=np.float64)
+            depth_to_idx = {d: i for i, d in enumerate(self.allowed_depths)}
+            for col_idx, cls_val in enumerate(self.model.classes_):
+                if int(cls_val) in depth_to_idx:
+                    aligned[:, depth_to_idx[int(cls_val)]] = raw_probs[:, col_idx]
+            return aligned
+        preds = self.predict(X)
+        probs = np.full((len(X), n_classes), 1e-6, dtype=np.float64)
+        depth_to_idx = {d: i for i, d in enumerate(self.allowed_depths)}
+        for row_idx, d in enumerate(preds):
+            probs[row_idx, depth_to_idx[int(d)]] = 1.0
+        return probs / probs.sum(axis=1, keepdims=True)
 
     def save(self, filepath: str) -> None:
         os.makedirs(os.path.dirname(filepath), exist_ok=True)

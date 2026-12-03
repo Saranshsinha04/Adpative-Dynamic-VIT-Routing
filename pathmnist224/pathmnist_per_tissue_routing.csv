@@ -1,0 +1,10 @@
+class_id,tissue_name,is_malignant,num_patches,avg_executed_blocks,skdr_class_acc_pct,full_d12_class_acc_pct,flops_saved_pct
+1,background,False,847,2.0,100.0,100.0,81.4
+3,lymphocytes,False,634,2.13,99.53,99.21,80.39
+2,debris,False,339,2.37,99.41,98.53,78.39
+0,adipose,False,1338,2.89,97.46,97.01,74.14
+8,colorectal adenocarcinoma epithelium,True,1233,3.07,95.86,94.73,72.69
+5,smooth muscle,False,592,3.58,89.86,76.18,68.52
+6,normal colon mucosa,False,741,3.89,92.98,98.38,66.06
+4,mucus,False,1035,4.2,93.33,95.65,63.53
+7,cancer-associated stroma,True,421,5.81,81.47,85.99,50.36

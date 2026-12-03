@@ -1,0 +1,11 @@
+Method,Group,Top1 Acc (%),Delta vs D12,Spec Hit (%),Avg MFLOPs,Real FLOPs Saved (%)
+Static Distilled D02,Static Distilled,35.57,-50.8,—,467.49,81.42
+Static Distilled D04,Static Distilled,63.8,-22.57,—,877.14,65.13
+Static Distilled D06,Static Distilled,74.83,-11.53,—,1286.8,48.85
+Static Distilled D08,Static Distilled,80.8,-5.57,—,1696.45,32.57
+Static Distilled D10,Static Distilled,85.33,-1.03,—,2106.1,16.28
+Static Distilled D12,Static Distilled,86.37,0.0,—,2515.75,0.0
+SKDR-ViT Zero-Drop (dVal<=0.0%),SKDR-ViT,86.37,0.0,85.8,2400.5,4.58
+SKDR-ViT Strict (dVal<=0.5%),SKDR-ViT,85.57,-0.8,38.8,1892.3,24.78
+SKDR-ViT Balanced (dVal<=1.0%),SKDR-ViT,85.47,-0.9,41.4,1810.8,28.02
+SKDR-ViT Fast (dVal<=2.0%),SKDR-ViT,84.7,-1.67,51.4,1682.4,33.12

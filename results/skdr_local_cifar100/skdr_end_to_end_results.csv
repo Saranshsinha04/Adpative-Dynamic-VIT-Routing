@@ -1,0 +1,17 @@
+method,group,top1_accuracy_pct,acc_delta_vs_full_pct,acc_retained_on_valid_pct,underest_on_valid_pct,overest_on_valid_pct,speculative_hit_rate_pct,avg_blocks_executed,avg_total_mflops,real_flops_saved_pct,num_test_images
+Static Depth 2,Static ViT,20.77,-67.47,22.36,82.36,0.0,,2.0,467.49,81.42,3000
+Static Depth 4,Static ViT,39.2,-49.03,42.69,63.17,17.64,,4.0,877.14,65.13,3000
+Static Depth 6,Static ViT,55.6,-32.63,60.67,44.81,36.83,,6.0,1286.8,48.85,3000
+Static Depth 8,Static ViT,67.3,-20.93,73.44,28.3,55.19,,8.0,1696.45,32.57,3000
+Static Depth 10,Static ViT,84.83,-3.4,93.54,6.46,71.7,,10.0,2106.1,16.28,3000
+Static Depth 12 (Full),Static ViT,88.23,0.0,100.0,0.0,93.54,,12.0,2515.75,0.0,3000
+Blind Depth-2: Prediction Margin,Blind Depth-2,59.97,-28.27,65.55,38.46,40.8,,6.48,1384.2,44.98,3000
+Blind Depth-2: Learned MLP,Blind Depth-2,55.93,-32.3,61.28,42.58,31.39,,5.96,1278.67,49.17,3000
+Blind Depth-2: Stacked Meta-Ensemble,Blind Depth-2,60.63,-27.6,66.45,36.83,34.38,,6.34,1356.24,46.09,3000
+Blind Depth-2: Safety-Conservative,Blind Depth-2,70.03,-18.2,76.99,25.24,52.47,,7.71,1638.27,34.88,3000
+"Upfront Survival (tau=0.60, No Check)",Blind Survival,68.97,-19.27,75.52,26.6,51.08,,7.62,1618.88,35.65,3000
+"Upfront Survival (tau=0.75, No Check)",Blind Survival,81.83,-6.4,90.18,10.54,66.64,,9.32,1967.76,21.78,3000
+SKDR (Zero-Loss: dVal<=0.0%),SKDR-Local,88.23,0.0,99.89,0.15,86.44,4.17,10.79,2269.05,9.81,3000
+SKDR (Strict: dVal<=0.5%),SKDR-Local,87.23,-1.0,98.38,1.78,77.98,31.17,9.93,2091.65,16.86,3000
+SKDR (Balanced: dVal<=1.0%),SKDR-Local,86.9,-1.33,97.73,2.38,75.07,48.53,9.72,2049.03,18.55,3000
+SKDR (Fast: dVal<=2.0%),SKDR-Local,85.73,-2.5,96.3,3.89,71.59,49.2,9.41,1986.49,21.04,3000

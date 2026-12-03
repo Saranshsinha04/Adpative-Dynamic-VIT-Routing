@@ -1,0 +1,76 @@
+{
+    "timestamp": "2026-12-02T03:17:36.860217",
+    "seed": 42,
+    "oracle_nondistilled_saved_pct": 44.76,
+    "oracle_distilled_saved_pct": 60.0,
+    "router_mflops_522d": 0.4487,
+    "head_mflops": 0.0388,
+    "tuned_configs": {
+        "Full SKDR-ViT (Zero-Drop: dVal<=0.0%)": {
+            "tau": 0.9,
+            "gamma": 0.88,
+            "fallback_mode": "penultimate",
+            "val_stats": {
+                "val_acc": 86.7,
+                "val_drop": 0.0,
+                "val_saved": 8.0,
+                "fallback_mode": "penultimate"
+            }
+        },
+        "Full SKDR-ViT (Strict: dVal<=0.5%)": {
+            "tau": 0.65,
+            "gamma": 0.91,
+            "fallback_mode": "penultimate",
+            "val_stats": {
+                "val_acc": 86.27,
+                "val_drop": 0.43,
+                "val_saved": 23.94,
+                "fallback_mode": "penultimate"
+            }
+        },
+        "Full SKDR-ViT (Balanced: dVal<=1.0%)": {
+            "tau": 0.7,
+            "gamma": 0.87,
+            "fallback_mode": "adaptive_stride",
+            "val_stats": {
+                "val_acc": 85.7,
+                "val_drop": 1.0,
+                "val_saved": 28.74,
+                "fallback_mode": "adaptive_stride"
+            }
+        },
+        "Full SKDR-ViT (Mid-Fast: dVal<=1.5%)": {
+            "tau": 0.65,
+            "gamma": 0.85,
+            "fallback_mode": "adaptive_stride",
+            "val_stats": {
+                "val_acc": 85.2,
+                "val_drop": 1.5,
+                "val_saved": 31.21,
+                "fallback_mode": "adaptive_stride"
+            }
+        },
+        "Full SKDR-ViT (Fast: dVal<=2.0%)": {
+            "tau": 0.675,
+            "gamma": 0.78,
+            "fallback_mode": "adaptive_stride",
+            "val_stats": {
+                "val_acc": 84.7,
+                "val_drop": 2.0,
+                "val_saved": 34.28,
+                "fallback_mode": "adaptive_stride"
+            }
+        },
+        "Full SKDR-ViT (Ultra-Fast: dVal<=3.0%)": {
+            "tau": 0.525,
+            "gamma": 0.77,
+            "fallback_mode": "adaptive_stride",
+            "val_stats": {
+                "val_acc": 83.7,
+                "val_drop": 3.0,
+                "val_saved": 36.77,
+                "fallback_mode": "adaptive_stride"
+            }
+        }
+    }
+}

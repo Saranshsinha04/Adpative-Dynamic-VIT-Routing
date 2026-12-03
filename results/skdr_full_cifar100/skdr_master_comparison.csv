@@ -1,0 +1,16 @@
+method,group,top1_accuracy_pct,delta_vs_own_d12_pct,acc_retained_on_valid_pct,underest_on_valid_pct,overest_on_valid_pct,speculative_hit_rate_pct,avg_blocks_executed,avg_total_mflops,real_flops_saved_pct,num_test_images
+Static Distilled D02,Static Self-Distilled,35.57,-50.8,39.41,64.69,0.0,,2.0,467.49,81.42,3000
+Static Distilled D04,Static Self-Distilled,63.8,-22.57,70.67,34.2,35.31,,4.0,877.14,65.13,3000
+Static Distilled D06,Static Self-Distilled,74.83,-11.53,83.71,19.03,65.8,,6.0,1286.8,48.85,3000
+Static Distilled D08,Static Self-Distilled,80.8,-5.57,90.78,9.84,80.97,,8.0,1696.45,32.57,3000
+Static Distilled D10,Static Self-Distilled,85.33,-1.03,97.26,2.74,90.16,,10.0,2106.1,16.28,3000
+Static Distilled D12,Static Self-Distilled,86.37,0.0,100.0,0.0,97.26,,12.0,2515.75,0.0,3000
+Blind Distilled: Prediction Margin,Blind Self-Distilled,63.37,-23.0,70.28,34.0,24.39,,4.03,883.73,64.87,3000
+Blind Distilled: Static CLS MLP (192D),Blind Self-Distilled,53.0,-33.37,58.63,46.31,14.09,,3.08,688.5,72.63,3000
+Blind Distilled: Full Kinematic MLP (522D),Blind Self-Distilled,58.27,-28.1,64.38,40.49,13.51,,3.3,734.48,70.8,3000
+Full SKDR-ViT (Zero-Drop: dVal<=0.0%),Full SKDR-ViT,86.27,-0.1,99.88,0.12,94.98,93.37,10.95,2301.0,8.54,3000
+Full SKDR-ViT (Strict: dVal<=0.5%),Full SKDR-ViT,85.77,-0.6,99.23,0.93,87.3,34.37,9.06,1913.37,23.94,3000
+Full SKDR-ViT (Balanced: dVal<=1.0%),Full SKDR-ViT,85.47,-0.9,98.69,1.62,84.6,48.47,8.44,1786.5,28.99,3000
+Full SKDR-ViT (Mid-Fast: dVal<=1.5%),Full SKDR-ViT,85.1,-1.27,98.22,2.16,82.01,43.2,8.16,1729.02,31.27,3000
+Full SKDR-ViT (Fast: dVal<=2.0%),Full SKDR-ViT,84.57,-1.8,97.38,3.16,78.58,54.5,7.8,1655.27,34.2,3000
+Full SKDR-ViT (Ultra-Fast: dVal<=3.0%),Full SKDR-ViT,83.37,-3.0,95.91,4.79,72.33,39.7,7.41,1576.35,37.34,3000

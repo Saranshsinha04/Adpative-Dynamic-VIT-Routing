@@ -1,0 +1,7 @@
+comparison,purpose,a_wins_exact,b_wins_exact,mcnemar_chi2,mcnemar_p_value,mae_paired_t,mae_t_p_value,significant_0_01
+Stacked Meta-Ensemble vs Learned MLP,Best Combined vs Best Single (Exact Acc & MAE),253,229,1.1,2.9481e-01,1.6,1.0980e-01,False
+Hybrid Feature+Uncertainty MLP vs Learned MLP,Hybrid 302D vs Pure 192D CLS MLP,278,260,0.54,4.6361e-01,1.768,7.7182e-02,False
+Multi-Scalar Fusion (Conf+Ent+Margin) vs Prediction Margin,3-Scalar Combination vs Best Single Scalar,615,406,42.37,7.5380e-11,9.495,4.7506e-21,True
+Learned MLP vs Prediction Margin,Replication of Mid-Sem Finding on CIFAR-100,623,364,67.44,2.1712e-16,4.426,9.9846e-06,True
+Stacked Meta-Ensemble vs Prediction Margin,Best Combined vs Best Single Scalar,674,391,74.67,5.5623e-18,5.824,6.4541e-09,True
+Safety-Conservative vs Learned MLP (Avoiding Underestimation),Underestimation risk reduction (d_hat >= d*),436,132,161.64,4.9695e-37,,N/A,True

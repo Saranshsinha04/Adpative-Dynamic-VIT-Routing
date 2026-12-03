@@ -1,0 +1,10 @@
+estimator,category,exact_depth_accuracy_pct,wilson_95_ci,gain_over_modal_pct,within_1_step_pct,made,normalized_mae_pct,underestimate_rate_pct,mean_underestimation,overestimate_rate_pct,mean_overestimation,avg_predicted_depth,avg_predicted_mflops,flops_saved_pct,accuracy_retained_pct,num_samples
+Confidence,Single Heuristic,20.4,"[18.9%, 22.0%]",-2.54,58.78,2.65,26.46,41.86,3.51,37.74,3.12,6.31,1350.84,46.3,62.45,2642
+Entropy,Single Heuristic,20.02,"[18.5%, 21.6%]",-2.91,56.43,2.72,27.17,43.75,3.64,36.22,3.11,6.14,1314.55,47.75,61.77,2642
+Prediction Margin,Single Heuristic,19.3,"[17.8%, 20.9%]",-3.63,58.82,2.68,26.83,41.64,3.47,39.06,3.17,6.4,1368.36,45.61,62.79,2642
+Feature-Based,Single Latent,27.37,"[25.7%, 29.1%]",4.43,54.09,3.09,30.93,39.48,4.32,33.16,4.18,6.28,1344.79,46.55,64.19,2642
+Learned MLP,Single Latent,29.11,"[27.4%, 30.9%]",6.17,55.72,2.93,29.27,37.43,4.2,33.46,4.05,6.39,1365.72,45.71,66.24,2642
+Multi-Scalar Fusion (Conf+Ent+Margin),Combined,27.21,"[25.6%, 28.9%]",4.28,52.01,3.2,31.98,35.35,4.49,37.43,4.31,6.63,1415.49,43.73,68.13,2642
+Hybrid Feature+Uncertainty MLP,Combined,29.79,"[28.1%, 31.6%]",6.85,54.47,3.01,30.11,38.0,4.45,32.21,4.1,6.23,1334.86,46.94,65.78,2642
+Stacked Meta-Ensemble,Combined,30.02,"[28.3%, 31.8%]",7.08,54.66,3.0,29.99,37.81,4.4,32.17,4.15,6.27,1342.61,46.63,65.56,2642
+"Safety-Conservative (Max[Hybrid, Margin])",Combined,23.05,"[21.5%, 24.7%]",0.11,56.21,2.86,28.56,25.93,3.4,51.02,3.87,7.69,1633.65,35.06,76.65,2642

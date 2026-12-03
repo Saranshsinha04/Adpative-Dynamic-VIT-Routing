@@ -1,0 +1,10 @@
+estimator,category,c10_exact_acc_pct,c100_exact_acc_pct,c10_gain_over_modal_pct,c100_gain_over_modal_pct,c10_made,c100_made,c10_norm_mae_pct,c100_norm_mae_pct,c10_underest_pct,c100_underest_pct,c10_flops_saved_pct,c100_flops_saved_pct,c10_acc_retained_pct,c100_acc_retained_pct
+Confidence,Single Heuristic,39.09,20.4,-0.5,-2.54,2.08,2.65,26.0,26.46,40.91,41.86,58.01,46.3,65.73,62.45
+Entropy,Single Heuristic,38.59,20.02,-1.0,-2.91,2.12,2.72,26.5,27.17,41.33,43.75,58.0,47.75,65.31,61.77
+Prediction Margin,Single Heuristic,40.17,19.3,0.58,-3.63,2.05,2.68,25.62,26.83,40.17,41.64,57.85,45.61,66.47,62.79
+Feature-Based,Single Latent,44.81,27.37,5.22,4.43,1.91,3.09,23.88,30.93,40.41,39.48,59.2,46.55,65.73,64.19
+Learned MLP,Single Latent,47.55,29.11,7.96,6.17,1.91,2.93,23.88,29.27,40.25,37.43,60.1,45.71,66.47,66.24
+Multi-Scalar Fusion (Conf+Ent+Margin),Combined,,27.21,,4.28,,3.2,,31.98,,35.35,,43.73,,68.13
+Hybrid Feature+Uncertainty MLP,Combined,,29.79,,6.85,,3.01,,30.11,,38.0,,46.94,,65.78
+Stacked Meta-Ensemble,Combined,,30.02,,7.08,,3.0,,29.99,,37.81,,46.63,,65.56
+"Safety-Conservative (Max[Hybrid, Margin])",Combined,,23.05,,0.11,,2.86,,28.56,,25.93,,35.06,,76.65

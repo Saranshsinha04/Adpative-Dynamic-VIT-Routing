@@ -27,17 +27,12 @@ class EntropyEstimator(BaseEstimator):
         self.thresholds: List[float] = []  # [th_2, th_4, th_6, th_8] in ascending order
 
     def _predict_with_thresholds(self, X: np.ndarray, th: np.ndarray) -> np.ndarray:
-        # th has 4 values in ascending order: th[0] < th[1] < th[2] < th[3]
-        # x <= th[0] -> 2
-        # x <= th[1] -> 4
-        # x <= th[2] -> 6
-        # x <= th[3] -> 8
-        # else -> 10
-        preds = np.full(len(X), fill_value=10, dtype=int)
-        preds[X <= th[3]] = 8
-        preds[X <= th[2]] = 6
-        preds[X <= th[1]] = 4
-        preds[X <= th[0]] = 2
+        # th has len(allowed_depths)-1 values in ascending order
+        cutoff_depths = self.allowed_depths[:-1]
+        max_depth = self.allowed_depths[-1]
+        preds = np.full(len(X), fill_value=max_depth, dtype=int)
+        for idx in range(len(cutoff_depths) - 1, -1, -1):
+            preds[X <= th[idx]] = cutoff_depths[idx]
         return preds
 
     def fit(
@@ -47,39 +42,35 @@ class EntropyEstimator(BaseEstimator):
         val_data: Optional[Tuple[np.ndarray, np.ndarray]] = None,
     ) -> "EntropyEstimator":
         """
-        Fit 4 decision boundaries strictly using X_train to minimize ordinal error.
+        Fit len(allowed_depths)-1 decision boundaries strictly using X_train to minimize ordinal error.
         """
         X = np.asarray(X_train).reshape(-1)
         y = np.asarray(y_train).reshape(-1)
 
-        # Proportions for depth cutoffs
-        p2 = np.mean(y <= 2)
-        p4 = np.mean(y <= 4)
-        p6 = np.mean(y <= 6)
-        p8 = np.mean(y <= 8)
+        cutoff_depths = self.allowed_depths[:-1]
+        n_th = len(cutoff_depths)
+        props = [np.mean(y <= d) for d in cutoff_depths]
 
         # Lower entropy -> lower depth
         q_init = [
-            np.quantile(X, max(0.01, min(0.99, p2))),
-            np.quantile(X, max(0.01, min(0.99, p4))),
-            np.quantile(X, max(0.01, min(0.99, p6))),
-            np.quantile(X, max(0.01, min(0.99, p8))),
+            np.quantile(X, max(0.01, min(0.99, p)))
+            for p in props
         ]
         th_init = sorted(q_init)
 
-        best_th = np.array(th_init)
+        best_th = np.array(th_init, dtype=float)
         best_loss = np.mean(np.abs(self._predict_with_thresholds(X, best_th) - y))
 
         candidates = np.percentile(X, np.linspace(5, 95, 30))
         for _ in range(3):
-            for i in range(4):
+            for i in range(n_th):
                 for c in candidates:
                     curr_th = best_th.copy()
                     curr_th[i] = c
                     # Maintain ascending order
                     if i > 0 and curr_th[i] < curr_th[i - 1]:
                         continue
-                    if i < 3 and curr_th[i] > curr_th[i + 1]:
+                    if i < n_th - 1 and curr_th[i] > curr_th[i + 1]:
                         continue
                     loss = np.mean(np.abs(self._predict_with_thresholds(X, curr_th) - y))
                     if loss < best_loss:
