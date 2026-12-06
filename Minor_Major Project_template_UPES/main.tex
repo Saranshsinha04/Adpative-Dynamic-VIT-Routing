@@ -1,0 +1,239 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+
+\geometry{left=1.055118in, right=0.91in, top=1in, bottom=1in}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    \Huge
+    \textbf{Title}
+    \vfill
+    \LARGE
+    \textbf{\textit{\\
+    Minor/Major Project Report}}\\
+    \textit{submitted in partial fulfillment of the\\
+    requirements for the award of the degree of}\\
+    \vfill
+    \textbf{BACHELOR OF TECHNOLOGY}\\
+    in\\
+    \textbf{COMPUTER SCIENCE \& TECHNOLOGY}
+    \vfill
+    \textbf{by}\\
+    \large
+ \begin{tabular}{c c}
+        \textbf{Name} & \textbf{Roll No.} \\ 
+        XXXX  & 1234567890 \\
+        YYYY   & 1234567890 \\
+        ZZZZ   & 1234567890 \\
+        ABCD   & 1234567890 \\
+\end{tabular}
+    
+    \vfill
+    \textbf{\textit{Under the guidance of}}\\
+    TTTTTTTTTTTTT
+    \vfill
+    \includegraphics[width=0.4\textwidth]{UPES_logo.png}\\
+    \vfill
+    \textbf{School of Computer Science, UPES}\\
+     Bidholi, Via Prem Nagar, Dehradun, Uttarakhand\\
+    Month -- 2025
+\end{titlepage}
+
+\pagebreak
+\begin{center}
+    \Large \textbf{CANDIDATE’S DECLARATION}
+\end{center}
+
+\vspace{1cm}
+
+I/We hereby certify that the project work entitled \textbf{``Title of Project''} in partial fulfillment of the requirements for the award of the Degree of \textbf{BACHELOR OF TECHNOLOGY} in COMPUTER SCIENCE AND ENGINEERING with specialization in ..... and submitted to the Data Science Cluster, School of Computer Science, UPES, Dehradun, is an authentic record of my/our work carried out during a period from \textbf{Month, Year} to \textbf{Month, Year} under the supervision of \textbf{Guide Name(s), Designation and Affiliation}.
+
+\vspace{0.5cm}
+
+The matter presented in this project has not been submitted by me/us for the award of any other degree of this or any other University.
+
+\vspace{1.5cm}
+
+\begin{minipage}{5cm}
+    \textbf{(Name of Student)} \\
+    
+    Roll No. -----------------\\ \vspace{1cm}
+    
+     \textbf{(Name of Student)} \\
+     
+    Roll No. -----------------
+\end{minipage}
+\hfill
+\begin{minipage}{5cm}
+    \textbf{(Name of Student)} \\
+    
+    Roll No. -----------------\\ \vspace{1cm}
+    
+     \textbf{(Name of Student)} \\
+     
+    Roll No. -----------------
+\end{minipage}
+
+%\begin{flushright}
+%    \textbf{(Name of Student(s))} \\
+%    Roll No. -----------------
+%\end{flushright}
+
+\vspace{1.5cm}
+
+This is to certify that the above statement made by the candidate is correct to the best of my knowledge.
+
+\vspace{3cm}
+
+\noindent
+Date: \underline{\hspace{3cm}} 2025
+\hfill
+\begin{minipage}{5cm}
+    \centering
+    \textbf{\underline{Name of Guide}}\\
+    Project Guide
+\end{minipage}
+
+\vfill
+\hrule
+
+\pagebreak
+\begin{center}
+    \Large \textbf{Acknowledgement}
+\end{center}
+
+We wish to express our deep gratitude to our guide \textbf{Name}, for all advice, encouragement and constant support he/she has given us throughout our project work. This work would not have been possible without his support and valuable suggestions.\\
+
+We sincerely thanks \textbf{Name} our respected Cluster Head, Data Science, School of Computer Science, for his great support in doing our project \underline{\hspace{3cm}}. \\
+
+We are also grateful to Dean SoCS UPES for giving us the necessary facilities to carry out our project work successfully. We also thanks to our Course Coordinator, (NAME) and our Activity Coordinator (NAME) for providing timely support and information during the completion of this project. \\ 
+
+We would like to thank all our friends for their help and constructive criticism during our project work. Finally, we have no words to express our sincere gratitude to our parents who have shown us this world and for every support they have given us.
+\vspace{3cm}
+
+\begin{minipage}{5cm}
+    \textbf{(Name of Student)} \\\vspace{0.5cm}
+    
+    Roll No. -----------------\\ \vspace{1cm}
+    
+     \textbf{(Name of Student)} \\\vspace{0.5cm}
+     
+    Roll No. -----------------
+\end{minipage}
+\hfill
+\begin{minipage}{5cm}
+    \textbf{(Name of Student)} \\\vspace{0.5cm}
+    
+    Roll No. -----------------\\ \vspace{1cm}
+    
+     \textbf{(Name of Student)} \\\vspace{0.5cm}
+     
+    Roll No. -----------------
+\end{minipage}
+
+\vfill
+\hrule
+
+\chapter*{Abstract}
+\textbf{``TSAR'' -- The Target Seeking Autonomous Robot}  is a project which is going to deal with the complexity of collision avoidance, computational processing, localization, environmental sensing and target seeking. 
+An autonomous robot is a self-piloted machine that does not require a human intervention to accomplish its tasks. These robots are designed to perform desired tasks in unstructured environments without continuous human guidance. 
+The goal of the project is to design and build a low cost autonomous vehicle control system for a ground vehicle. The vehicle must be able to navigate through the predetermined route (desired destination) and avoid obstacles while maintaining an optimum speed and also restoration of the original path to reach its predefined destination successfully.
+The demonstrator system uses BOE-BOT. The bots are initially placed at some position (which is the referred as Home Position hereafter) and a target (Destination Address hereafter) is given to them. Then the required processing is done and the predefined path is analyzed and fixed for locomotion.
+The bots are programmed such that they can detect as well as avoid all the objects in their path and no collision occurs. Collision avoidance is achieved by using infrared sensors. Once the Bot goes out of the predefined path the Path Restoration Technique comes into action in order to reach its original destination.
+One possible task of an autonomous vehicle is to navigate a pre-programmed route while avoiding any obstacles the vehicle may encounter. This function is useful in applications such as 
+\begin{itemize}
+   \item Surveillance Robot, 
+   \item Safety System, 
+   \item House hold robots
+   \item Autonomous Moving Robot
+   \begin{itemize}
+     \item In the Air
+     \item On road
+     \item Underwater
+    \end{itemize}
+ \end{itemize}
+
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+
+\chapter{Introduction}
+\section{History}
+\section{Requirement Analysis}
+\section{Main Objective}
+\section{Sub Objectives}
+\section{PERT Chart Legend}
+
+\chapter{System Analysis}
+\section{Existing System}
+\section{Motivations}
+\section{Proposed System}
+\section{Modules}
+\subsection{Object Detection and Collision Avoidance}
+\subsection{Servo Motor Control}
+\subsection{Path Tracking}
+
+\chapter{Design}
+\section{Modelling in Robots}
+\subsection{Behaviour-based Robotics}
+\subsection{Use Case Model for Requirement Analysis}
+\subsection{The Design Model}
+\subsection{Object and Class Design}
+\subsection{State Transition}
+\subsection{Activity Diagram}
+
+\chapter{BOE-BOT}
+\section{Boe-Bot Overview}
+\section{Basic Stamp -- Boe-Bot’s Brain}
+\subsection{Technical Specifications}
+\subsection{Features}
+\subsection{Architecture -- Memory Organization}
+\section{Programming the BOE-BOT}
+\subsection{Quick Start Guide}
+\section{Boe-Bot’s Servo Motors}
+\section{Infrared Sensors}
+\section{Ultrasonic Sensors}
+
+\chapter{Implementation}
+\section{Path Tracing using a Cartesian Coordinate System}
+\section{Scenarios}
+\section{Algorithms}
+\subsection{Scenario 1: Coordinate-Based Seeking}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/ROC.png}
+    \caption{Receiver Operating Characteristic (ROC) Curve showing model performance with AUC = 0.9037.}
+    \label{fig:roc_curve}
+\end{figure}
+\subsection{Scenario 2: Lookup-Based Seeking}
+\subsection{Scenario 3: Serpentine Scanning}
+
+\chapter{Output Screens}
+
+\chapter{Limitations and Future Enhancements}
+
+\chapter{Conclusion}
+
+% Appendix
+\appendix
+\chapter{BASIC Stamp and Carrier Board Components and Features}
+\chapter{Resistor Color Codes}
+\chapter{Breadboarding Rules}
+
+\chapter{References}
+...
+
+\begin{thebibliography}{9}
+    \bibitem{ref1} Reference as per appearance in the chapters.
+\end{thebibliography}
+
+%\bibliography{anand}
+\end{document}

@@ -25,3 +25,7 @@ reference_vit.pt
 .venv/
 env/
 venv/
+
+# Frontend dependencies and builds
+node_modules/
+dist/

@@ -1,0 +1,12 @@
+timm>=0.9.16
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+numpy
+pandas
+pyarrow
+scikit-learn
+scipy
+httpx
+pytest
