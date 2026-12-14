@@ -16,7 +16,20 @@ This project investigates and solves two progressive research questions:
 1. **Can we predict an image's required Transformer depth cheaply at Block 2 (`~18.6%` of full compute)?**
 2. **How do we turn early depth prediction into a safe, high-accuracy, real-world dynamic inference engine without catastrophic underestimation?**
 
-Across **6 structured engineering & research stages**, the project evolved from a **CIFAR-10 proof-of-concept** to **CIFAR-100 fine-grained scaling**, invented our original **SKDR-ViT (Speculative Kinematic Depth Routing)** architecture, validated it on two real-world **medical imaging benchmarks (`PathMNIST-224` colon cancer histopathology & `DermaMNIST-224` HAM10000 skin cancer dermoscopy)**, and deployed all three domains in a **live CUDA-accelerated comparison web application**.
+Across **7 structured engineering & research stages**, the project evolved from a **CIFAR-10 proof-of-concept** to **CIFAR-100 fine-grained scaling**, invented our original **SKDR-ViT (Speculative Kinematic Depth Routing)** architecture, validated it on two real-world **medical imaging benchmarks (`PathMNIST-224` colon cancer histopathology & `DermaMNIST-224` HAM10000 skin cancer dermoscopy)**, deployed all three domains in a **live CUDA-accelerated comparison web application**, and produced **validated final academic deliverables (Technical Report, IEEE SRS, UML/architecture diagrams, and Viva Prep Guide)**.
+
+### Project Progress Summary (All Stages Completed)
+
+| Stage | Milestone | Status | Key Verified Outcome |
+| :---: | :--- | :---: | :--- |
+| **1** | CIFAR-10 Proof-of-Concept & Forensic Audit | ✅ Completed | 50k profile rows (`80.27%` D10); Learned MLP (`47.55%` exact $d^*$, `60.10%` FLOPs saved, $p = 5.4 \times 10^{-10}$ vs Margin) |
+| **2** | Post-Mid-Sem Mentor Feedback Roadmap | ✅ Completed | Defined CIFAR-100 $224\times 224$ scaling, 2× sample expansion, underestimation mitigation & Medical AI validation |
+| **3** | CIFAR-100 Multi-Exit Profiling | ✅ Completed | `vit_tiny_patch16_224` (`88.06%` D12); `20,000` unseen images $\times 6$ depths = `120,000` profile rows |
+| **4** | CIFAR-100 9-Estimator Benchmark | ✅ Completed | 5 Single vs 4 Combined; Stacked Meta-Ensemble (`30.02%` exact $d^*$); Safety-Conservative (`25.93%` underest., $p = 4.97 \times 10^{-37}$) |
+| **4B–4C** | `SKDR-ViT` Invention & Kinematic Ablation | ✅ Completed | Stop-gradient self-distillation (`+23.49%` at D4); `SKDR-ViT` cuts underest. `40.49% → 1.62%` (`85.47%` acc @ `28.99%` saved); lean `302D` router wins ablation ($p = 3.48 \times 10^{-16}$) |
+| **5** | Medical Imaging (`PathMNIST-224` & `DermaMNIST-224`) | ✅ Completed | **PathMNIST:** `95.72%` (`+0.91%` > Full D12) @ `61.38%` FLOPs saved on 50-patient hospital test; **DermaMNIST:** `58.70%` saved, malignant lesions routed ~2× deeper |
+| **6** | Live CUDA GPU Comparison Web App | ✅ Completed | FastAPI + CUDA PyTorch + React/Vite/Tailwind comparing Standard ViT, Dynamic ViT & `SKDR-ViT` live across 3 domains + 5-step TTA cap (`HTTP 429`) |
+| **7** | Final Academic Report, IEEE SRS & Verification | ✅ Completed | Publication-ready `.docx`/`.pdf` Technical Report & IEEE SRS, 6 UML/architecture figures, automated XML/metric integrity validator & `VIVA_PREP_GUIDE.md` |
 
 ---
 
@@ -68,7 +81,7 @@ Across **6 structured engineering & research stages**, the project evolved from 
 
 ---
 
-## 3. Complete Step-by-Step Project Journey (Stages 1 → 6)
+## 3. Complete Step-by-Step Project Journey (Stages 1 → 7)
 
 ### Stage 1 — Mid-Sem Foundation: CIFAR-10 Proof-of-Concept & Forensic Audit
 - **Backbone:** Custom 10-block `ReferenceViT` ($32 \times 32$ input, $4 \times 4$ patches $\rightarrow 65$ tokens, $D = 192$, 3 heads, full cost $= 610.36$ MFLOPs) trained from scratch on CIFAR-10 (`80.27%` full-model accuracy).
@@ -206,6 +219,21 @@ Full-stack interactive demo comparing **Standard ViT (12 blocks)**, **Dynamic Vi
 
 ---
 
+### Stage 7 — Final Academic Deliverables, Architecture Diagrams & Automated Validation
+- **Final Technical Report:** `Technical_Report_Adaptive_Dynamic_ViT.docx` & `Technical_Report_Adaptive_Dynamic_ViT.pdf` (programmatically generated via `scripts/build_final_technical_report.py` and `scripts/doc_engine.py`).
+- **Final Software Requirements Specification (IEEE SRS):** `SRS_Adaptive_Dynamic_ViT.docx` & `SRS_Adaptive_Dynamic_ViT.pdf` (generated via `scripts/build_final_srs.py`, specifying `FR-01`–`FR-30`, `NFR-01`–`NFR-16`, `UC-01`–`UC-06`, and `PFR-01`).
+- **Publication-Grade Architecture & UML Diagrams (`results/report_diagrams/`, via `scripts/generate_final_diagrams.py`):**
+  1. `fig1_research_progression_arch.png` — End-to-end research progression across Stages 1–5
+  2. `fig2_skdr_architecture.png` — 3-Pillar `SKDR-ViT` internal architecture
+  3. `fig3_srs_context_dfd.png` — System Context & Data Flow Diagram (DFD)
+  4. `fig4_srs_use_case.png` — Use Case Diagram (`UC-01`–`UC-06`)
+  5. `fig5_srs_class_diagram.png` — UML Class Diagram of core `src/` & `SKDR` modules
+  6. `fig6_srs_sequence_state.png` — Inference Sequence & State Transition Diagram
+- **Automated Integrity Validator (`scripts/validate_deliverables.py`):** Verifies OpenXML `.docx` ZIP/XML integrity, embedded media links, PDF existence/page counts, strict scope hygiene, and 100% presence of all verified CSV metrics.
+- **Viva Preparation Guide (`VIVA_PREP_GUIDE.md`):** Complete team study guide with 60-second pitch, math cheat sheet, Colab notebook priorities, and examiner Q&A bank.
+
+---
+
 ## 4. Google Colab Notebooks Guide (Importance & Execution Order)
 
 All 7 Google Colab notebooks live in the repository root. The **4 Core Final-Evaluation Notebooks** are marked with ★:
@@ -228,8 +256,11 @@ All 7 Google Colab notebooks live in the repository root. The **4 Core Final-Eva
 dynamic_vit_project/
 ├── README.md                                        # Master project documentation (this file)
 ├── PROJECT_PROGRESS_LOG.md                          # Chronological research & engineering log (Stages 1–6)
-├── Major_Project_Report_Adaptive_Dynamic_ViT.pdf    # Academic Major Project Report
-├── SRS_Adaptive_Dynamic_ViT_Routing.pdf             # Software Requirements Specification
+├── VIVA_PREP_GUIDE.md                               # Team viva preparation guide & Q&A bank
+├── Technical_Report_Adaptive_Dynamic_ViT.{docx,pdf} # Final Major Project Technical Report
+├── SRS_Adaptive_Dynamic_ViT.{docx,pdf}              # Final IEEE Software Requirements Specification
+├── Major_Project_Report_Adaptive_Dynamic_ViT.pdf    # Mid-Sem Major Project Report (archive)
+├── SRS_Adaptive_Dynamic_ViT_Routing.pdf             # Mid-Sem SRS (archive)
 ├── requirements.txt                                 # Core Python dependencies
 ├── configs/default_config.yaml                      # Experiment hyperparameters
 │
@@ -245,17 +276,19 @@ dynamic_vit_project/
 │       ├── combined.py                              # Multi-Scalar, Hybrid MLP, Stacked, Safety-Conservative
 │       └── skdr.py                                  # SurvivalDepthEstimator, Calibrator, SpeculativeDepthRouter
 │
-├── scripts/                                         # Local training, profiling, evaluation & PDF builders
+├── scripts/                                         # Training, profiling, evaluation & document builders
 │   ├── train_reference.py, generate_profiles.py, generate_targets.py
 │   ├── compare_estimators.py, compare_cifar100_estimators.py
 │   ├── evaluate_skdr_local_cifar100.py, evaluate_skdr_full_cifar100.py
-│   └── build_major_project_report_pdf.py, build_srs_pdf.py
+│   ├── generate_final_diagrams.py, doc_engine.py    # Diagram generator & OpenXML/PDF engine
+│   ├── build_final_technical_report.py, build_final_srs.py
+│   └── validate_deliverables.py                     # Automated DOCX/PDF & metric integrity validator
 │
 ├── cifar 100/                                       # Stage 3 non-distilled CIFAR-100 artifacts (120k profiles)
 ├── cifar 100_sdkr/                                  # Stage 4C self-distilled CIFAR-100 weights, bundle & CSVs
 ├── pathmnist224/                                    # Stage 5B PathMNIST-224 weights, bundle, CSVs & dashboard
 ├── DermaMNIST-224/                                  # Stage 5C DermaMNIST-224 weights, bundle, CSVs & dashboard
-├── results/                                         # Local evaluation reports, CSVs, and publication plots
+├── results/                                         # Evaluation reports, CSVs, plots & report_diagrams/
 ├── audit/                                           # Stage 1 forensic audit report, provenance CSVs & diagrams
 ├── tests/                                           # Automated 27-check validation suite
 └── webapp/                                          # Stage 6 Live CUDA GPU Comparison Web App
@@ -303,4 +336,17 @@ python scripts/evaluate_skdr_full_cifar100.py
 
 # Run automated validation suite
 python tests/run_full_validation.py
+```
+
+### C. Rebuild & Validate Final Academic Deliverables
+```bash
+# Regenerate all 6 architecture & UML diagrams
+python scripts/generate_final_diagrams.py
+
+# Build Final Technical Report & IEEE SRS (.docx and .pdf)
+python scripts/build_final_technical_report.py
+python scripts/build_final_srs.py
+
+# Verify OpenXML integrity, embedded images, and all verified metrics
+python scripts/validate_deliverables.py
 ```
